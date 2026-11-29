@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Patient Handout Studio — Ivy Dark Mode (Live Gemini AI)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivy-blue: #6ba6b4;
+      --ivy-mid: #66a391;
+      --ivy-green: #529667;
+      --ivy-gradient: linear-gradient(135deg, #6ba6b4 0%, #66a391 50%, #529667 100%);
+      --ivy-surface-0: #0b1318;
+      --ivy-surface-1: #111d24;
+      --ivy-surface-2: #172730;
+      --ivy-border: #253b47;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ivy-surface-0);
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .ivy-gradient-bg {
+      background: var(--ivy-gradient);
+    }
+    .ivy-gradient-bg:hover {
+      filter: brightness(1.07);
+    }
+    .ivy-gradient-bar {
+      background: linear-gradient(90deg, #6ba6b4 0%, #66a391 50%, #529667 100%);
+    }
+    .ivy-surface-1 {
+      background-color: var(--ivy-surface-1);
+    }
+    .ivy-surface-2 {
+      background-color: var(--ivy-surface-2);
+    }
+    .ivy-border {
+      border-color: var(--ivy-border);
+    }
+    .drafting-desk {
+      background-color: #132028;
+      background-image: radial-gradient(rgba(107, 166, 180, 0.22) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .paper-sheet {
+      width: 100%;
+      max-width: 720px;
+      min-height: 932px;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.25),
+        0 18px 40px -8px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(107, 166, 180, 0.18);
+      transform-origin: top center;
+    }
+    .paper-margins-guide {
+      outline: 1px dashed rgba(107, 166, 180, 0.65);
+      outline-offset: -24px;
+    }
+    .mobile-sheet {
+      width: 100%;
+      max-width: 375px;
+      min-height: 680px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 28px;
+      border: 8px solid #0b1318;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(107, 166, 180, 0.25);
+      transform-origin: top center;
+    }
+    input[type="range"] {
+      accent-color: #66a391;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 9999px;
+      width: 14px;
+      height: 14px;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    /* 5-Row High-Density 1-Page Clinical Handout Blueprint */
+    .page-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+      font-size: 10pt;
+      line-height: 1.3;
+      padding: 14px 18px;
+      background: #ffffff;
+    }
+    .page-shell a {
+      color: #1f5f4c;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .top-ribbon {
+      height: 5px;
+      width: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #6ba6b4 0%, #66a391 50%, #529667 100%);
+      margin-bottom: 6px;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      border-bottom: 2px solid #66a391;
+      padding-bottom: 6px;
+    }
+    .clinic-name {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #529667;
+      margin-bottom: 1px;
+    }
+    .page-shell h1 {
+      font-size: 15.5pt;
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 0 0 2px 0;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+    }
+    .subtitle {
+      font-size: 10pt;
+      color: #475569;
+      margin: 0;
+    }
+    .clinician-meta {
+      text-align: right;
+      font-size: 9.5pt;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .clinician-name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .kicker {
+      font-size: 9.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #164e44;
+      margin: 0 0 4px 0;
+    }
+    .hero-grid {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .hero-left {
+      flex: 0 0 56%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .summary-box {
+      border-left: 4px solid #6ba6b4;
+      border-radius: 8px;
+      padding: 8px 11px;
+      background: linear-gradient(90deg, rgba(107, 166, 180, 0.12) 0%, rgba(82, 150, 103, 0.08) 100%);
+    }
+    .plan-box {
+      border: 1px solid #d8e4e6;
+      border-left: 4px solid #529667;
+      border-radius: 8px;
+      padding: 8px 11px;
+      background: #f8fbfb;
+      flex: 1;
+    }
+    .summary-box p {
+      margin: 0;
+      font-size: 10pt;
+      line-height: 1.32;
+      color: #334155;
+    }
+    .plan-steps {
+      margin: 2px 0 0 0;
+      padding-left: 15px;
+      font-size: 10pt;
+      line-height: 1.3;
+      color: #334155;
+      list-style-type: disc;
+    }
+    .plan-steps li { margin-bottom: 2px; }
+    .hero-visual {
+      flex: 1 1 43%;
+      border: 1px solid #d8e4e6;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-visual img {
+      width: 100%;
+      max-height: 235px;
+      object-fit: contain;
+      display: block;
+    }
+    .hep-panel {
+      border: 1px solid #d8e4e6;
+      border-radius: 8px;
+      padding: 7px 10px;
+      background: #ffffff;
+    }
+    .hep-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .hep-note {
+      font-size: 9pt;
+      color: #475569;
+    }
+    .hep-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 7px;
+    }
+    .hep-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid #d8e4e6;
+      background: #f8fbfb;
+    }
+    .hep-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d8e4e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hep-bullet {
+      color: #529667;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .hep-name {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .pt-panel {
+      border: 1px solid #d8e4e6;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+    }
+    .pt-grid {
+      display: flex;
+      gap: 7px;
+    }
+    .pt-col {
+      flex: 1;
+      border-radius: 7px;
+      padding: 7px 9px;
+      background: #f8fbfb;
+      border: 1px solid #e2ecee;
+    }
+    .pt-col-title {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #164e44;
+      margin: 0 0 3px 0;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid #6ba6b4;
+    }
+    .pt-col ul {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 9.5pt;
+      line-height: 1.28;
+      color: #334155;
+      list-style-type: disc;
+    }
+    .pt-col li { margin-bottom: 2px; }
+    .research-panel {
+      border-radius: 8px;
+      padding: 7px 10px;
+      background: linear-gradient(90deg, rgba(107, 166, 180, 0.14) 0%, rgba(82, 150, 103, 0.12) 100%);
+      border: 1px solid rgba(102, 163, 145, 0.45);
+    }
+    .research-grid {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-badge {
+      flex: 0 0 105px;
+      background: #ffffff;
+      border: 1px solid rgba(82, 150, 103, 0.4);
+      border-radius: 7px;
+      padding: 5px 6px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 17.5pt;
+      font-weight: 800;
+      color: #529667;
+      line-height: 1.05;
+    }
+    .stat-label {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+      line-height: 1.15;
+    }
+    .research-text {
+      flex: 1;
+      font-size: 9.5pt;
+      line-height: 1.3;
+      color: #334155;
+    }
+    .research-text p { margin: 0; }
+    .bottom-bundle {
+      border: 1px solid #f6c967;
+      background: #fffbeb;
+      border-radius: 7px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.5pt;
+      line-height: 1.25;
+      color: #78350f;
+    }
+    .bottom-alert { flex: 1; }
+    .bottom-alert strong { color: #92400e; }
+    .bottom-contact {
+      flex: 0 0 auto;
+      text-align: right;
+      border-left: 1px solid #f2cf84;
+      padding-left: 10px;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .bottom-contact strong { color: #164e44; }
+
+    .editable-field {
+      border-radius: 4px;
+      transition: outline-color 0.15s, background-color 0.15s;
+    }
+    .editable-field:hover {
+      outline: 1px dashed rgba(102, 163, 145, 0.7);
+      background-color: rgba(107, 166, 180, 0.05);
+      cursor: text;
+    }
+    .editable-field:focus {
+      outline: 2px solid #66a391;
+      background-color: rgba(107, 166, 180, 0.08);
+    }
+    .bottom-bundle.clean-footer {
+      border: 1px solid #d8e4e6;
+      background: #f8fbfb;
+      color: #334155;
+    }
+    .bottom-bundle.clean-footer .bottom-alert strong { color: #164e44; }
+    .bottom-bundle.clean-footer .bottom-contact { border-left-color: #d8e4e6; }
+    @media print {
+      .editable-field:hover, .editable-field:focus {
+        outline: none !important;
+        background-color: transparent !important;
+      }
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.24in 0.3in 0.24in 0.3in;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #print-area, #print-area * {
+        visibility: visible !important;
+      }
+      #print-area {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        outline: none !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0.45in !important;
+      }
+      @page {
+        size: letter portrait;
+        margin: 0.25in;
+      }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="shortcut icon" href="assets/app-icon.ico" />
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header id="app-header" class="ivy-surface-1 border-b ivy-border px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl ivy-gradient-bg text-white flex items-center justify-center font-display font-extrabold text-lg shadow-md">
+        H
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-display text-base sm:text-lg font-bold text-white leading-tight">PT Patient Handout Studio</h1>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border" style="background: rgba(107, 166, 180, 0.14); color: #9ad0dc; border-color: rgba(107, 166, 180, 0.35);">Ivy Dark</span>
+        </div>
+        <p class="text-xs text-slate-400 hidden sm:block">Zero-PHI Clinical Handout Generator &amp; Live AI Visual Composer</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      <!-- API Key Status / Settings Button -->
+      <button id="btn-open-settings" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border transition flex items-center gap-1.5 ivy-surface-2 ivy-border text-slate-100 hover:brightness-110">
+        <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="api-status-label">API Key Settings</span>
+      </button>
+
+      <!-- Compact Budget Pill -->
+      <div id="budget-pill" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border" style="background: rgba(82, 150, 103, 0.16); color: #9be0b0; border-color: rgba(82, 150, 103, 0.4);">
+        <span id="budget-dot" class="w-2 h-2 rounded-full" style="background-color: #66a391;"></span>
+        <span id="budget-text">72% of 1-page fit</span>
+      </div>
+
+      <button id="btn-theme-toggle" type="button" class="px-2.5 py-1.5 text-xs font-medium text-slate-200 ivy-surface-2 border ivy-border rounded-lg hover:brightness-110 transition">
+        Light Editor
+      </button>
+
+      <button id="btn-copy-json" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-100 ivy-surface-2 border ivy-border rounded-lg hover:brightness-110 transition">
+        Copy JSON
+      </button>
+      <button id="btn-print" type="button" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white ivy-gradient-bg rounded-lg shadow-sm transition flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile View Switcher -->
+  <div id="mobile-tabs-bar" class="lg:hidden ivy-surface-1 border-b ivy-border px-4 py-2 flex gap-2">
+    <button id="mobile-tab-editor" type="button" class="flex-1 py-2 text-sm font-medium rounded-lg ivy-gradient-bg text-white">
+      1. Editor &amp; Inputs
+    </button>
+    <button id="mobile-tab-preview" type="button" class="flex-1 py-2 text-sm font-medium rounded-lg ivy-surface-2 text-slate-300 border ivy-border">
+      2. Live Preview
+    </button>
+  </div>
+
+  <!-- Main Split-Screen Workspace -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+
+    <!-- LEFT PANEL: 3-Step Guided Accordion Editor -->
+    <section id="panel-editor" class="lg:col-span-5 xl:col-span-5 ivy-surface-1 border-r ivy-border overflow-y-auto p-4 sm:p-5 space-y-3 text-slate-100">
+
+      <!-- Inline AI Error / Status Banner -->
+      <div id="ai-banner" class="hidden rounded-xl border p-3 text-xs leading-relaxed"></div>
+
+      <!-- Author / Clinician Quick Selector -->
+      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl ivy-surface-2 border ivy-border">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#8ec2cf] shrink-0">Author</span>
+          <select id="select-clinician-author" class="editor-input flex-1 min-w-0 rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-[#6ba6b4] outline-none"></select>
+        </div>
+        <button id="btn-open-branding" type="button" class="text-[11px] font-medium text-[#7ec3b0] hover:underline shrink-0">+ Add / Brand</button>
+      </div>
+
+      <!-- STEP 1: Input Eval / Topic (Open by default) -->
+      <div class="rounded-xl border ivy-border ivy-surface-2 overflow-hidden">
+        <button type="button" class="acc-toggle w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-white/5 transition" data-acc="step1">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full ivy-gradient-bg text-white text-[11px] font-bold flex items-center justify-center">1</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#8ec2cf]">Input Eval / Topic</span>
+          </div>
+          <span class="acc-chevron text-slate-400 text-xs transition-transform rotate-180">&#9662;</span>
+        </button>
+        <div id="acc-body-step1" class="px-3.5 pb-3.5 pt-1 space-y-3 border-t ivy-border">
+          <div class="grid grid-cols-3 gap-1.5 p-1 bg-[#101c23] rounded-xl border ivy-border">
+            <button type="button" data-mode="eval" class="mode-tab py-1.5 px-2 text-xs font-semibold rounded-lg ivy-gradient-bg text-white shadow-sm transition">
+              Eval Note Paste
+            </button>
+            <button type="button" data-mode="templates" class="mode-tab py-1.5 px-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white transition">
+              Templates
+            </button>
+            <button type="button" data-mode="prompt" class="mode-tab py-1.5 px-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white transition">
+              Topic Prompt
+            </button>
+          </div>
+
+          <!-- Mode: Templates -->
+          <div id="mode-panel-templates" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-template="rotator_cuff" class="tpl-btn text-left p-2.5 rounded-xl border transition" style="border-color: #66a391; background: rgba(102, 163, 145, 0.14);">
+              <div class="text-xs font-semibold text-white">Rotator Cuff</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Shoulder HEP + cues</div>
+            </button>
+            <button type="button" data-template="post_op_knee" class="tpl-btn text-left p-2.5 rounded-xl border ivy-border bg-[#101c23] hover:brightness-110 transition">
+              <div class="text-xs font-semibold text-white">Post-Op Knee</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">ACL / TKA early phase</div>
+            </button>
+            <button type="button" data-template="nutrition" class="tpl-btn text-left p-2.5 rounded-xl border ivy-border bg-[#101c23] hover:brightness-110 transition">
+              <div class="text-xs font-semibold text-white">High-Protein Diet</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Recovery nutrition</div>
+            </button>
+          </div>
+
+          <!-- Mode: Eval Note Paste (Dropzone + One-Click Generate + Auto-Match Pill) -->
+          <div id="mode-panel-eval" class="space-y-2.5">
+            <div id="eval-dropzone" class="rounded-xl border-2 border-dashed border-[#6ba6b4]/45 bg-[#101c23]/80 p-2 transition focus-within:border-[#66a391]">
+              <textarea id="eval-input" rows="5" class="w-full bg-transparent text-xs text-slate-100 placeholder-slate-400 outline-none resize-y p-1" placeholder="Drop a de-identified PT evaluation (.txt/.md) or paste SOAP note here (no patient name/DOB)..."></textarea>
+              <div class="flex items-center justify-between pt-1.5 mt-1 border-t border-white/5 text-[11px] text-slate-400">
+                <button id="btn-load-sample-eval" type="button" class="font-medium text-[#7ec3b0] hover:underline">Load sample lumbar eval</button>
+                <label class="flex items-center gap-1 text-slate-300 cursor-pointer">
+                  <input id="toggle-auto-visual" type="checkbox" checked class="rounded accent-[#66a391]" />
+                  Auto-match / AI visual
+                </label>
+              </div>
+            </div>
+            <button id="btn-parse-eval" type="button" class="w-full py-2 px-4 text-xs font-semibold text-white ivy-gradient-bg rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+              Generate 1-Page Handout
+            </button>
+            <div id="auto-match-pill" class="hidden flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-[#101c23] border border-[#66a391]/40 text-[11px]">
+              <span id="auto-match-label" class="text-[#84cfa1] font-medium truncate">Matched: —</span>
+              <button id="btn-swap-visual" type="button" class="text-[#8ec2cf] hover:text-white font-semibold shrink-0 underline">Swap</button>
+            </div>
+          </div>
+
+          <!-- Mode: Topic Prompt -->
+          <div id="mode-panel-prompt" class="hidden space-y-2.5">
+            <div class="flex gap-2">
+              <input id="topic-input" type="text" class="editor-input flex-1 rounded-xl border ivy-border bg-[#101c23] px-3 py-2 text-xs text-slate-100 focus:ring-2 focus:ring-[#6ba6b4] outline-none" placeholder="e.g., Plantar fasciitis morning routine..." value="Plantar fasciitis morning routine" />
+              <button id="btn-generate-topic" type="button" class="px-3.5 py-2 text-xs font-semibold text-white ivy-gradient-bg rounded-lg transition shrink-0 flex items-center gap-1.5">
+                Draft
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1">Reading Level</label>
+                <select id="reading-level" class="editor-input w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-1.5 text-xs">
+                  <option value="plain">5th–6th Grade (Plain)</option>
+                  <option value="standard">Standard Patient</option>
+                  <option value="detailed">Detailed / Athlete</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1">Language</label>
+                <select id="language-select" class="editor-input w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-1.5 text-xs">
+                  <option value="en">English</option>
+                  <option value="es">Spanish (Español)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Visual & Library (Collapsed by default) -->
+      <div class="rounded-xl border ivy-border ivy-surface-2 overflow-hidden">
+        <button type="button" class="acc-toggle w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-white/5 transition" data-acc="step2">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-[#101c23] border ivy-border text-[#8ec2cf] text-[11px] font-bold flex items-center justify-center">2</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#8ec2cf]">Visual &amp; Library</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="library-count-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-[#101c23] border ivy-border text-slate-300">0 images</span>
+            <span class="acc-chevron text-slate-400 text-xs transition-transform">&#9662;</span>
+          </div>
+        </button>
+        <div id="acc-body-step2" class="hidden px-3.5 pb-3.5 pt-2 space-y-2.5 border-t ivy-border">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-medium text-slate-300">Hero Illustration</span>
+            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+              <input id="toggle-hero-visual" type="checkbox" checked class="rounded accent-[#66a391]" />
+              Show Hero Visual
+            </label>
+          </div>
+          <input id="field-hero-prompt" type="text" class="editor-input w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-[#6ba6b4] outline-none" placeholder="Describe the anatomical or exercise visual..." />
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-gen-hero-visual" type="button" class="px-3 py-1.5 text-xs font-semibold text-white ivy-gradient-bg rounded-lg transition flex items-center gap-1.5">
+              ✨ Generate Hero Visual
+            </button>
+            <button id="btn-gen-all-visuals" type="button" class="px-2.5 py-1.5 text-xs font-medium text-slate-200 bg-[#101c23] border ivy-border rounded-lg hover:brightness-110 transition">
+              ✨ All Exercise Visuals
+            </button>
+            <label class="px-2.5 py-1.5 text-xs font-medium text-slate-300 bg-[#101c23] border ivy-border rounded-lg hover:brightness-110 transition cursor-pointer">
+              Upload Image
+              <input id="hero-file-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div class="pt-2 border-t ivy-border space-y-2">
+            <div id="library-dropzone" class="rounded-xl border border-dashed border-[#6ba6b4]/50 bg-[#101c23]/70 p-2.5 text-center transition hover:border-[#66a391]">
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <label class="px-2.5 py-1.5 text-xs font-semibold text-white ivy-gradient-bg rounded-lg cursor-pointer hover:brightness-110 transition">
+                  Bulk Import All Images
+                  <input id="library-bulk-upload" type="file" accept="image/*" multiple class="hidden" />
+                </label>
+                <button id="btn-auto-label-library" type="button" class="px-2.5 py-1.5 text-[11px] font-medium text-[#8ec2cf] bg-[#172730] border ivy-border rounded-lg hover:brightness-110 transition" title="Uses Gemini Vision to identify generic filenames like image_01.png">
+                  Auto-Label with AI
+                </button>
+                <button id="btn-clear-library" type="button" class="px-2 py-1.5 text-[11px] font-medium text-rose-300 bg-[#172730] border ivy-border rounded-lg hover:brightness-110 transition">
+                  Clear
+                </button>
+              </div>
+              <p class="text-[10px] text-slate-400 mt-1.5">Drag &amp; drop all images here at once (auto-cropped &amp; saved offline).</p>
+            </div>
+            <div id="library-browser" class="hidden space-y-2">
+              <input id="library-search" type="text" class="editor-input w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-[#6ba6b4] outline-none" placeholder="Search saved images by condition or filename..." />
+              <div id="library-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-48 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Edit Text & Exercises (Collapsed by default) -->
+      <div class="rounded-xl border ivy-border ivy-surface-2 overflow-hidden">
+        <button type="button" class="acc-toggle w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-white/5 transition" data-acc="step3">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-[#101c23] border ivy-border text-[#8ec2cf] text-[11px] font-bold flex items-center justify-center">3</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#8ec2cf]">Edit Text &amp; Exercises</span>
+          </div>
+          <span class="acc-chevron text-slate-400 text-xs transition-transform">&#9662;</span>
+        </button>
+        <div id="acc-body-step3" class="hidden px-3.5 pb-3.5 pt-2 space-y-3 border-t ivy-border">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">Tip: You can also click text on the sheet to edit directly.</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+                <input id="toggle-diagrams" type="checkbox" checked class="rounded accent-[#66a391]" />
+                Icons
+              </label>
+              <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer hidden">
+                <input id="toggle-qr" type="checkbox" class="rounded accent-[#66a391]" />
+                QR
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Handout Title</label>
+            <input id="field-title" type="text" class="editor-input w-full rounded-lg border ivy-border bg-[#101c23] text-white px-2.5 py-1.5 text-xs font-medium focus:ring-1 focus:ring-[#6ba6b4] outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">Subtitle / Goal</label>
+            <input id="field-subtitle" type="text" class="editor-input w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-[#6ba6b4] outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-300 mb-1">What's Happening (Patient Summary)</label>
+            <textarea id="field-summary" rows="3" class="editor-input w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-1.5 text-xs leading-relaxed focus:ring-1 focus:ring-[#6ba6b4] outline-none"></textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-medium text-slate-300">Home Exercise Plan (<span id="item-count">0</span>)</label>
+              <button id="btn-add-item" type="button" class="text-xs font-semibold text-[#7ec3b0] hover:text-[#9de0ce]">+ Add Item</button>
+            </div>
+            <div id="items-editor-list" class="space-y-2"></div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-amber-300 mb-1">When to Call Your Clinician</label>
+            <textarea id="field-redflags" rows="2" class="editor-input w-full rounded-lg border border-amber-700/50 bg-amber-950/25 text-slate-100 px-2.5 py-1.5 text-xs leading-relaxed focus:ring-1 focus:ring-amber-400 outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANEL: Dark Mode Drafting Desk + True-White Paper -->
+    <section id="panel-preview" class="hidden lg:flex lg:col-span-7 xl:col-span-7 drafting-desk flex-col items-center overflow-y-auto p-4 sm:p-6">
+
+      <!-- Preview Toolbar -->
+      <div class="w-full max-w-[720px] flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="inline-flex rounded-lg ivy-surface-1 p-1 border ivy-border shadow-sm">
+          <button id="view-print-btn" type="button" class="px-3 py-1 text-xs font-semibold rounded-md ivy-gradient-bg text-white transition">
+            1-Page Print (8.5×11)
+          </button>
+          <button id="view-mobile-btn" type="button" class="px-3 py-1 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">
+            Mobile QR View
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 ivy-surface-1 px-3 py-1.5 rounded-lg border ivy-border shadow-sm text-xs text-slate-200">
+          <button id="btn-toggle-footer" type="button" class="px-2 py-0.5 rounded bg-[#101c23] border ivy-border text-[11px] font-medium text-amber-300 hover:brightness-110 transition" title="Switch between Amber Alert Footer and Clean Contact Footer">
+            Footer: Amber Alert
+          </button>
+          <span class="h-3.5 w-px bg-[#253b47]"></span>
+          <label class="flex items-center gap-1.5 cursor-pointer select-none">
+            <input id="toggle-margins" type="checkbox" class="rounded accent-[#66a391]" />
+            <span>Margins</span>
+          </label>
+          <span class="h-3.5 w-px bg-[#253b47]"></span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Zoom</span>
+            <input id="zoom-slider" type="range" min="65" max="115" value="100" class="w-16 cursor-pointer" />
+            <span id="zoom-label" class="w-8 text-right font-medium tabular-nums text-[#8ec2cf]">100%</span>
+            <button id="btn-fit-screen" type="button" class="px-1.5 py-0.5 rounded bg-[#101c23] border ivy-border text-[10px] text-[#8ec2cf] hover:text-white transition">Fit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Page-Fit Progress Bar -->
+      <div class="w-full max-w-[720px] mb-4 ivy-surface-1 rounded-lg px-3.5 py-2 border ivy-border shadow-sm">
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-300 mb-1.5">
+          <span>1-Page Fit Ruler</span>
+          <span id="fit-bar-label" class="font-semibold text-[#84cfa1]">72% — Fits cleanly on 1 page</span>
+        </div>
+        <div class="w-full h-1.5 bg-[#1e313b] rounded-full overflow-hidden">
+          <div id="fit-bar-fill" class="h-full rounded-full transition-all duration-300 ivy-gradient-bar" style="width: 72%;"></div>
+        </div>
+      </div>
+
+      <!-- Rendered True-White Sheet (5-Row Blueprint) -->
+      <div id="print-area" class="paper-sheet rounded-lg overflow-hidden transition-all duration-200">
+        <div class="page-shell">
+          <div>
+            <div id="preview-top-ribbon" class="top-ribbon"></div>
+            <header id="preview-header-bar" class="header-bar">
+              <div>
+                <div id="preview-clinic" class="clinic-name"></div>
+                <h1 id="preview-title" class="editable-field" contenteditable="true" spellcheck="true"></h1>
+                <p id="preview-subtitle" class="subtitle editable-field" contenteditable="true" spellcheck="true"></p>
+              </div>
+              <div class="clinician-meta">
+                <div id="preview-clinician" class="clinician-name"></div>
+                <div id="preview-contact"></div>
+              </div>
+            </header>
+          </div>
+
+          <section id="preview-summary-row" class="hero-grid">
+            <div id="preview-hero-left" class="hero-left">
+              <div id="preview-summary-box" class="summary-box">
+                <div id="label-summary" class="kicker">What's Happening</div>
+                <p id="preview-summary" class="editable-field" contenteditable="true" spellcheck="true"></p>
+              </div>
+              <div class="plan-box">
+                <div id="label-plan-summary" class="kicker">Your Rehab Plan Summary</div>
+                <ul id="preview-plan-steps" class="plan-steps"></ul>
+              </div>
+            </div>
+            <div id="preview-hero-slot" class="hero-visual"></div>
+          </section>
+
+          <section class="hep-panel">
+            <div class="hep-header">
+              <div id="label-plan" class="kicker" style="margin:0;">Your Home Exercise Plan</div>
+              <span id="preview-hep-note" class="hep-note"></span>
+            </div>
+            <ul id="preview-items" class="hep-list"></ul>
+          </section>
+
+          <section class="pt-panel">
+            <div id="label-pt-panel" class="kicker" style="margin-bottom:5px;">Here Is What Physical Therapy Will Do For You</div>
+            <div id="preview-pt-grid" class="pt-grid"></div>
+          </section>
+
+          <section class="research-panel">
+            <div id="label-evidence" class="kicker" style="margin-bottom:4px;">Why Physical Therapy Works: Clinical Evidence</div>
+            <div class="research-grid">
+              <div class="stat-badge">
+                <div id="preview-stat-num" class="stat-num"></div>
+                <div id="preview-stat-label" class="stat-label"></div>
+              </div>
+              <div class="research-text">
+                <p id="preview-evidence-text"></p>
+              </div>
+            </div>
+          </section>
+
+          <footer id="preview-footer-bar" class="bottom-bundle">
+            <div class="bottom-alert">
+              <strong id="label-redflags">When to Call:</strong> <span id="preview-redflags"></span>
+            </div>
+            <div class="bottom-contact">
+              <strong>Questions?</strong> <span id="preview-footer-signoff"></span>
+            </div>
+          </footer>
+          <div id="preview-qr-block" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings, Clinic Branding & Clinician Library Modal -->
+  <div id="settings-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="ivy-surface-1 border ivy-border rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base font-bold text-white">Clinic Branding, Authors &amp; AI Settings</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Saved locally in your browser only.</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="text-slate-400 hover:text-white text-lg leading-none px-2 py-1">&times;</button>
+      </div>
+
+      <!-- Clinic Branding Section (Moved from Sidebar) -->
+      <div class="p-3.5 rounded-xl bg-[#101c23] border ivy-border space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8ec2cf]">Clinic Branding</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] text-slate-400">Theme:</span>
+            <button type="button" data-color="ivy-gradient" class="color-swatch w-5 h-5 rounded-full ivy-gradient-bg ring-2 ring-offset-2 ring-offset-[#101c23] ring-[#6ba6b4]" title="Ivy Blue-Green Gradient"></button>
+            <button type="button" data-color="#6ba6b4" class="color-swatch w-4 h-4 rounded-full" style="background:#6ba6b4;" title="Ivy Steel Blue"></button>
+            <button type="button" data-color="#529667" class="color-swatch w-4 h-4 rounded-full" style="background:#529667;" title="Ivy Emerald Green"></button>
+            <button type="button" data-color="#1e293b" class="color-swatch w-4 h-4 rounded-full bg-slate-700" title="Classic Slate"></button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Clinic Name</label>
+            <input id="field-clinic" type="text" class="editor-input w-full rounded-lg border ivy-border bg-[#172730] text-slate-100 px-2.5 py-1.5 text-xs outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Phone &amp; Location</label>
+            <input id="field-contact" type="text" class="editor-input w-full rounded-lg border ivy-border bg-[#172730] text-slate-100 px-2.5 py-1.5 text-xs outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Active Clinician &amp; Credentials</label>
+            <input id="field-clinician" type="text" class="editor-input w-full rounded-lg border ivy-border bg-[#172730] text-slate-100 px-2.5 py-1.5 text-xs outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Active Provider Email</label>
+            <input id="field-email" type="email" class="editor-input w-full rounded-lg border ivy-border bg-[#172730] text-slate-100 px-2.5 py-1.5 text-xs outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Clinician Author Library -->
+      <div class="p-3.5 rounded-xl bg-[#101c23] border ivy-border space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8ec2cf]">Clinician Author Library</span>
+          <span class="text-[11px] text-slate-400">Switch authors via top dropdown</span>
+        </div>
+        <div id="clinician-library-list" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5 border-t ivy-border">
+          <input id="new-clinician-name" type="text" class="rounded-lg border ivy-border bg-[#172730] text-slate-100 px-2.5 py-1.5 text-xs outline-none" placeholder="Name, PT, DPT" />
+          <input id="new-clinician-email" type="email" class="rounded-lg border ivy-border bg-[#172730] text-slate-100 px-2.5 py-1.5 text-xs outline-none" placeholder="clinician@ivyrehab.com" />
+          <button id="btn-add-clinician" type="button" class="px-3 py-1.5 text-xs font-semibold text-white ivy-gradient-bg rounded-lg transition">+ Add Author</button>
+        </div>
+      </div>
+
+      <!-- Gemini API Settings -->
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Google AI Studio API Key</label>
+          <input id="input-api-key" type="password" class="w-full rounded-lg border ivy-border bg-[#101c23] text-white px-3 py-2 text-xs focus:ring-2 focus:ring-[#6ba6b4] outline-none" placeholder="AQ... or AIza..." />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Text Model</label>
+            <select id="select-text-model" class="w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-2 text-xs">
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest)</option>
+              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Low Traffic)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (High Availability)</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Image Model</label>
+            <select id="select-image-model" class="w-full rounded-lg border ivy-border bg-[#101c23] text-slate-100 px-2.5 py-2 text-xs">
+              <option value="free-svg-ai">Free-Tier AI Vector Diagram (SVG — No Billing)</option>
+              <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image (Auto SVG Fallback)</option>
+              <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Auto SVG Fallback)</option>
+              <option value="gemini-nano-banana-2.1">gemini-nano-banana-2.1 (Auto SVG Fallback)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t ivy-border">
+        <button id="btn-clear-api-key" type="button" class="text-xs text-rose-400 hover:underline">Clear Key</button>
+        <div class="flex gap-2">
+          <button id="btn-cancel-settings" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-300 ivy-surface-2 border ivy-border rounded-lg">Cancel</button>
+          <button id="btn-save-settings" type="button" class="px-4 py-1.5 text-xs font-semibold text-white ivy-gradient-bg rounded-lg">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 ivy-surface-2 text-white border ivy-border text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    Saved
+  </div>
+
+  <script src="images/bundled_pelvic_library.js"></script>
+  <script>
+    const DIAGRAMS = {
+      shoulder: `<div class="w-14 h-14 shrink-0 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center"><svg class="w-full h-full" style="color:#529667;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="11" r="4"/><path d="M20 15v14m0-11l9 4 5-5"/><path d="M20 29l-4 11m4-11l5 11"/><path d="M31 14l4-2m-1 5l3 2" stroke="#6ba6b4" stroke-dasharray="2 2"/></svg></div>`,
+      knee: `<div class="w-14 h-14 shrink-0 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center"><svg class="w-full h-full" style="color:#529667;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34h28"/><circle cx="14" cy="24" r="3.5"/><path d="M16 27l10 3 10-4"/><path d="M24 22c2-2 5-2 7 0" stroke="#6ba6b4" stroke-dasharray="2 2"/></svg></div>`,
+      nutrition: `<div class="w-14 h-14 shrink-0 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center"><svg class="w-full h-full" style="color:#529667;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M24 10v28M24 24h14" stroke="#6ba6b4"/><circle cx="17" cy="20" r="2"/><circle cx="30" cy="18" r="2"/></svg></div>`,
+      spine: `<div class="w-14 h-14 shrink-0 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center"><svg class="w-full h-full" style="color:#529667;" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v32" stroke="#6ba6b4"/><rect x="19" y="12" width="10" height="4" rx="1.5"/><rect x="19" y="20" width="10" height="4" rx="1.5"/><rect x="19" y="28" width="10" height="4" rx="1.5"/></svg></div>`
+    };
+
+    const TEMPLATES = {
+      rotator_cuff: {
+        clinic: "Ivy Rehab Physical Therapy",
+        clinician: "Dr. Alexander Riccardi, PT, DPT",
+        contact: "Bala Cynwyd, PA • (610) 816-6620",
+        email: "alexander.riccardi@ivyrehab.com",
+        accent: "ivy-gradient",
+        title: "Rotator Cuff Tendinopathy: Home Recovery Plan",
+        subtitle: "Calm irritated shoulder tendons and restore pain-free overhead reach",
+        summary: "Your rotator cuff tendons help keep your shoulder centered when you lift your arm. Right now they are irritated from overload. Gentle, pain-free movement plus targeted strengthening will help them calm down and rebuild capacity.",
+        heroPrompt: "Clean minimalist medical illustration of human shoulder joint and rotator cuff tendons on pure white background, calm teal and steel blue accents, no text labels",
+        heroImageUrl: "",
+        redFlags: "Call the clinic if you notice sudden severe weakness, numbness or tingling down your arm, night pain that does not ease with position changes, or pain above 4/10 during exercises.",
+        items: [
+          { id: 1, name: "Pendulum Swings", dosage: "2 mins • 2x/day", cue: "Lean on a table, let your arm hang heavy like a pendulum, and draw small relaxed circles.", icon: "shoulder", imageUrl: "" },
+          { id: 2, name: "Scapular Squeezes", dosage: "2 sets × 12 reps • Daily", cue: "Gently pull your shoulder blades back and down toward your back pockets without shrugging.", icon: "shoulder", imageUrl: "" },
+          { id: 3, name: "Band External Rotation", dosage: "3 sets × 10 reps • 3x/week", cue: "Tuck a rolled towel between your elbow and ribs; rotate your forearm outward slowly.", icon: "shoulder", imageUrl: "" }
+        ]
+      },
+      post_op_knee: {
+        clinic: "Ivy Rehab Physical Therapy",
+        clinician: "Dr. Alexander Riccardi, PT, DPT",
+        contact: "Bala Cynwyd, PA • (610) 816-6620",
+        email: "alexander.riccardi@ivyrehab.com",
+        accent: "ivy-gradient",
+        title: "Early Post-Op Knee Protection & Mobility",
+        subtitle: "Weeks 1–2: Control swelling, wake up your quads, and regain full straightening",
+        summary: "In the first two weeks after knee surgery, protecting the healing joint while restoring full knee straightening (extension) is your top priority. Keep swelling down with elevation and gentle ankle pumps.",
+        heroPrompt: "Clean minimalist medical illustration of human knee joint and quadriceps tendon on pure white background, calm teal and steel blue accents, no text labels",
+        heroImageUrl: "",
+        redFlags: "Contact your surgeon or PT right away if you develop a fever, calf tightness or swelling, redness spreading from the incision, or sudden drainage.",
+        items: [
+          { id: 1, name: "Quad Sets (Towel Under Ankle)", dosage: "3 sets × 10 (5s hold) • 3x/day", cue: "Tighten the front of your thigh to press the back of your knee flat against the bed.", icon: "knee", imageUrl: "" },
+          { id: 2, name: "Heel Slides", dosage: "2 sets × 12 reps • 2x/day", cue: "Slide your heel gently toward your hip within a comfortable bend range.", icon: "knee", imageUrl: "" },
+          { id: 3, name: "Elevate & Ice", dosage: "15–20 mins • After exercises", cue: "Prop your ankle above heart level with pillows under the heel—never under the knee.", icon: "knee", imageUrl: "" }
+        ]
+      },
+      nutrition: {
+        clinic: "Ivy Rehab Physical Therapy",
+        clinician: "Dr. Alexander Riccardi, PT, DPT, NASM-CNC",
+        contact: "Bala Cynwyd, PA • (610) 816-6620",
+        email: "alexander.riccardi@ivyrehab.com",
+        accent: "ivy-gradient",
+        title: "High-Protein Recovery Nutrition Guide",
+        subtitle: "Support tissue healing, muscle retention, and steady daily energy",
+        summary: "Your body needs extra protein and fiber while recovering from injury or surgery. Aim for 1–2 palm-sized servings of lean protein at every meal paired with high-fiber vegetables.",
+        heroPrompt: "Clean minimalist flat illustration of a balanced recovery plate with lean protein and green vegetables on pure white background, calm teal and green accents, no text labels",
+        heroImageUrl: "",
+        redFlags: "If you have kidney disease, diabetes, or specific dietary restrictions, check with your physician or registered dietitian before making major diet changes.",
+        items: [
+          { id: 1, name: "Lean Animal Proteins", dosage: "1–2 palm portions / meal", cue: "Chicken or turkey breast, white fish (cod, tilapia), tuna, shrimp, egg whites, or 93/7 lean ground turkey.", icon: "nutrition", imageUrl: "" },
+          { id: 2, name: "Dairy & Plant Proteins", dosage: "1–2 servings / day", cue: "Non-fat Greek yogurt, low-fat cottage cheese, tofu, seitan, or whey protein powder.", icon: "nutrition", imageUrl: "" },
+          { id: 3, name: "High-Fiber Volume Foods", dosage: "Half your plate at meals", cue: "Spinach, broccoli, Brussels sprouts, zucchini, green beans, and mixed greens.", icon: "nutrition", imageUrl: "" }
+        ]
+      }
+    };
+
+    const SAMPLE_EVAL_NOTE = `Dx: Lumbar radiculopathy (L4-L5), pain 5/10 radiating to right lateral calf with prolonged sitting.
+Precautions: Avoid sustained lumbar flexion and heavy lifting >15 lbs for 2 wks.
+Plan/HEP: Prone press-ups 10x q2h for centralization, Bird-Dog 2x10 daily for core bracing, 10-min flat walking breaks every hour.
+Red flags reviewed: saddle anesthesia, bowel/bladder changes, progressive foot drop.`;
+
+    // --- Settings Persistence ---
+    let apiSettings = {
+      apiKey: "",
+      textModel: "gemini-3.5-flash-lite",
+      imageModel: "free-svg-ai"
+    };
+    try {
+      const saved = localStorage.getItem("pt_handout_api_settings");
+      if (saved) {
+        apiSettings = { ...apiSettings, ...JSON.parse(saved) };
+        // Auto-migrate retired 2.5 defaults to current 3.x models
+        if (apiSettings.textModel === "gemini-2.5-flash") apiSettings.textModel = "gemini-3.8-flash";
+        if (!apiSettings.imageModel || apiSettings.imageModel === "gemini-2.5-flash-image" || apiSettings.imageModel.startsWith("imagen")) apiSettings.imageModel = "gemini-3.1-flash-lite-image";
+      }
+    } catch (e) {}
+
+    let state = {
+      ...JSON.parse(JSON.stringify(TEMPLATES.rotator_cuff)),
+      showDiagrams: true,
+      showHeroVisual: true,
+      showQr: false,
+      showMargins: false,
+      zoom: 100,
+      darkEditor: true,
+      viewMode: "print",
+      language: "en",
+      nextId: 10,
+      busyHero: false,
+      busyItems: {}
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      setTimeout(() => t.classList.add("opacity-0"), 2600);
+    }
+
+    function showBanner(msg, type = "info") {
+      const b = el("ai-banner");
+      if (!msg) {
+        b.classList.add("hidden");
+        return;
+      }
+      b.classList.remove("hidden");
+      if (type === "error") {
+        b.className = "rounded-xl border border-rose-500/40 bg-rose-950/50 text-rose-200 p-3 text-xs leading-relaxed";
+      } else {
+        b.className = "rounded-xl border border-[#6ba6b4]/40 bg-[#172730] text-[#b4e0ea] p-3 text-xs leading-relaxed";
+      }
+      b.textContent = msg;
+    }
+
+    function updateApiStatusBadge() {
+      const dot = el("api-status-dot");
+      const label = el("api-status-label");
+      if (apiSettings.apiKey) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        label.textContent = "Gemini AI Ready";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        label.textContent = "Set API Key";
+      }
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // --- Live Gemini REST API Calls ---
+    async function callGeminiTextJson(promptText) {
+      const chosen = apiSettings.textModel || "gemini-3.5-flash-lite";
+      const candidates = [
+        chosen,
+        "gemini-2.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-3.8-flash",
+        "gemini-4-hydrogen"
+      ].filter((m, idx, arr) => arr.indexOf(m) === idx);
+      const tried = [];
+      for (let i = 0; i < candidates.length; i++) {
+        const model = candidates[i];
+        if (i > 0) {
+          showBanner(`Model busy — automatically switching to ${model}...`, "info");
+        }
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": apiSettings.apiKey },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                responseMimeType: "application/json",
+                temperature: 0.4
+              }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            const msg = data?.error?.message || `HTTP ${res.status}`;
+            tried.push(`${model} (${res.status})`);
+            if ([429, 500, 503, 404].includes(res.status) || /high demand|overloaded|unavailable|not found/i.test(msg)) {
+              await new Promise(r => setTimeout(r, 600));
+              continue;
+            }
+            throw new Error(`${model}: ${msg}`);
+          }
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!raw) {
+            tried.push(`${model} (empty)`);
+            continue;
+          }
+          return JSON.parse(raw);
+        } catch (err) {
+          tried.push(`${model} (${err.message.slice(0, 40)})`);
+        }
+      }
+      throw new Error(`All Gemini models busy (${tried.join(", ")}). Built your handout using the Smart Local Parser instead.`);
+    }
+
+    // Smart Local Clinical Note Parser (works offline & during Google API demand spikes)
+    function parseEvalLocally(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const full = rawText.toLowerCase();
+
+      let icon = "spine";
+      if (/shoulder|rotator|cuff|scap|deltoid|impingement|labrum/.test(full)) icon = "shoulder";
+      else if (/knee|acl|mcl|meniscus|patella|tka|quad|ankle|foot|plantar|hip/.test(full)) icon = "knee";
+      else if (/protein|diet|nutrition|meal|fiber|calor/.test(full)) icon = "nutrition";
+
+      const findSection = (regex) => {
+        const hit = lines.find(l => regex.test(l));
+        return hit ? hit.replace(regex, "").trim() : "";
+      };
+
+      const dxLine = findSection(/^(dx|diagnosis|assessment|impression|chief complaint|cc)\s*[:\-]\s*/i);
+      const precLine = findSection(/^(precautions?|avoid|restrictions?|contraindications?)\s*[:\-]\s*/i);
+      const hepLine = findSection(/^(plan\/hep|hep|home exercise program|exercises?|plan|interventions?)\s*[:\-]\s*/i);
+      const rfLine = findSection(/^(red flags?|when to call|warning signs?|precautions reviewed)\s*[:\-]\s*/i);
+
+      const cleanDx = dxLine ? dxLine.split(/[.,;]/)[0].trim() : "Personalized Physical Therapy Plan";
+      const title = cleanDx.length > 52 ? cleanDx.slice(0, 52).trim() + "..." : `${cleanDx}: Home Recovery Plan`;
+
+      const summaryParts = [];
+      if (dxLine) summaryParts.push(`Your current focus is managing ${dxLine.replace(/\.$/, "")}.`);
+      else summaryParts.push("This personalized home plan summarizes your key daily exercises and recovery steps.");
+      if (precLine) summaryParts.push(`Key protection cue: ${precLine.replace(/\.$/, "")}.`);
+      summaryParts.push("Stay consistent with gentle, controlled movement within comfortable limits.");
+
+      let rawItems = [];
+      if (hepLine) {
+        rawItems = hepLine.split(/[,;•]+/).map(s => s.trim()).filter(s => s.length > 3);
+      }
+      if (!rawItems.length) {
+        rawItems = lines
+          .filter(l => /^[-*•\d]/.test(l) || /(sets?|reps?|min|daily|x\/day|x\/wk|q\d+h|\dx\d+)/i.test(l))
+          .map(l => l.replace(/^[-*•\d.)\s]+/, "").trim())
+          .filter(Boolean)
+          .slice(0, 4);
+      }
+
+      const items = (rawItems.length ? rawItems.slice(0, 4) : ["Daily Mobility Routine", "Targeted Strengthening"]).map(chunk => {
+        const dosageMatch = chunk.match(/(\d+\s*(?:sets?\s*[x×]\s*\d+|x\s*\d+|-\d+\s*mins?|mins?|sec|reps?)[^,;]*?(?:daily|q\d+h|every\s+\w+|\d+x\/\w+)?)/i);
+        const dosage = dosageMatch ? dosageMatch[1].trim() : "As prescribed";
+        const namePart = dosageMatch ? chunk.replace(dosageMatch[0], "").replace(/\s+for\s+.*/i, "").replace(/[-:,\s]+$/, "").trim() : chunk.slice(0, 40);
+        const forMatch = chunk.match(/for\s+(.+)/i);
+        const cuePart = forMatch
+          ? `Focus on smooth, controlled form to support ${forMatch[1].replace(/\.$/, "")}.`
+          : "Perform slowly with smooth breathing and stop if you feel sharp or worsening pain.";
+        return {
+          name: namePart || "Home Exercise",
+          dosage,
+          cue: cuePart,
+          icon
+        };
+      });
+
+      return {
+        title,
+        subtitle: "Extracted from your clinical note • Plain-language 1-page plan",
+        summary: summaryParts.join(" "),
+        heroPrompt: `Clean minimalist medical illustration of ${cleanDx} on pure white background, no text labels`,
+        redFlags: rfLine
+          ? `Contact your clinician or seek prompt medical care if you notice: ${rfLine.replace(/\.$/, "")}.`
+          : "Call the clinic if you experience sharp worsening pain, new numbness or tingling, or sudden weakness.",
+        items
+      };
+    }
+
+    async function callGeminiSvgDiagram(promptText) {
+      const svgPrompt = `You are a medical and physical therapy vector illustrator.
+Create a clean, crisp, minimalist educational SVG illustration for: "${promptText}".
+Rules:
+- Return ONLY valid JSON: { "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'>...</svg>" }
+- Pure white background (<rect width="240" height="240" fill="#FFFFFF"/>).
+- Use clean anatomical or exercise posture line-art and simple geometric fills in slate (#1e293b), steel blue (#6ba6b4), seafoam teal (#66a391), emerald green (#529667), and soft highlight tint (#e6f4f1).
+- Use subtle dashed arrows or arcs to show movement direction or highlighted target joint/muscle when relevant.
+- NO text labels, NO words, NO <script> tags, NO external images. Keep it clear, well-centered, and legible at both small and large print sizes.`;
+
+      const parsed = await callGeminiTextJson(svgPrompt);
+      let svg = (parsed && parsed.svg ? String(parsed.svg) : "").trim();
+      const match = svg.match(/<svg[\s\S]*<\/svg>/i);
+      if (!match) throw new Error("Model did not return a valid SVG diagram.");
+      svg = match[0]
+        .replace(/<script[\s\S]*?<\/script>/gi, "")
+        .replace(/\son\w+\s*=\s*["'][^"']*["']/gi, "");
+      if (!/xmlns=/i.test(svg)) {
+        svg = svg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    async function callGeminiImage(promptText) {
+      const chosen = apiSettings.imageModel || "free-svg-ai";
+
+      // Direct Free-Tier AI Vector Diagram mode (fast, crisp print SVG, zero billing needed)
+      if (chosen === "free-svg-ai") {
+        return await callGeminiSvgDiagram(promptText);
+      }
+
+      const cleanPrompt = `Generate an image: ${promptText}. Clean flat minimalist physical therapy medical illustration on a pure solid white background (#FFFFFF), calm steel-blue (#6ba6b4) and emerald-green (#529667) accents, crisp lines, zero text, no words, no labels, no watermarks.`;
+
+      const tryGenerateContent = async (model) => {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiSettings.apiKey },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: cleanPrompt }] }],
+            generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${data?.error?.message || "request failed"}`);
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+        if (!imgPart) throw new Error("Returned text only (no image bytes)");
+        const mime = imgPart.inlineData.mimeType || "image/png";
+        return `data:${mime};base64,${imgPart.inlineData.data}`;
+      };
+
+      const candidates = [
+        chosen,
+        "gemini-3.1-flash-lite-image",
+        "gemini-3.1-flash-image",
+        "gemini-nano-banana-2.1"
+      ].filter((m, idx, arr) => m && m !== "free-svg-ai" && !m.startsWith("imagen") && arr.indexOf(m) === idx);
+
+      for (const model of candidates) {
+        try {
+          return await tryGenerateContent(model);
+        } catch (err) {
+          // If Free Tier quota is 0 (429), immediately switch to Free-Tier AI Vector Diagram
+          if (/429|quota|limit:\s*0/i.test(err.message)) {
+            showBanner("Raster image quota is 0 on Free API tier — generating a crisp AI vector diagram instead...", "info");
+            return await callGeminiSvgDiagram(promptText);
+          }
+        }
+      }
+      // Final fallback to Free-Tier AI Vector Diagram
+      showBanner("Switching to Free-Tier AI Vector Diagram generator...", "info");
+      return await callGeminiSvgDiagram(promptText);
+    }
+
+    function requireApiKeyOrOpenModal() {
+      if (!apiSettings.apiKey) {
+        openSettingsModal();
+        showToast("Add your Gemini API key to generate live visuals");
+        return false;
+      }
+      return true;
+    }
+
+    async function generateHeroVisual() {
+      if (!requireApiKeyOrOpenModal()) return;
+      const prompt = el("field-hero-prompt").value.trim() || `${state.title} anatomical diagram`;
+      state.busyHero = true;
+      showBanner("Generating anatomical illustration with Gemini...", "info");
+      renderPreview();
+      try {
+        const dataUrl = await callGeminiImage(prompt);
+        state.heroImageUrl = dataUrl;
+        state.showHeroVisual = true;
+        el("toggle-hero-visual").checked = true;
+        showBanner("");
+        showToast("Hero visual generated!");
+      } catch (err) {
+        showBanner(`Visual generation failed: ${err.message}`, "error");
+      } finally {
+        state.busyHero = false;
+        renderPreview();
+      }
+    }
+
+    async function generateItemVisual(id) {
+      if (!requireApiKeyOrOpenModal()) return;
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      state.busyItems[id] = true;
+      renderEditorItems();
+      renderPreview();
+      try {
+        const prompt = `Physical therapy exercise demonstration of "${item.name}": ${item.cue}`;
+        const dataUrl = await callGeminiImage(prompt);
+        item.imageUrl = dataUrl;
+        showBanner("");
+        showToast(`Visual generated for ${item.name}`);
+      } catch (err) {
+        showBanner(`Visual failed for "${item.name}": ${err.message}`, "error");
+      } finally {
+        delete state.busyItems[id];
+        renderEditorItems();
+        renderPreview();
+      }
+    }
+
+    function syncInputsFromState() {
+      el("field-clinic").value = state.clinic;
+      el("field-clinician").value = state.clinician;
+      el("field-contact").value = state.contact;
+      el("field-email").value = state.email;
+      el("field-title").value = state.title;
+      el("field-subtitle").value = state.subtitle;
+      el("field-summary").value = state.summary;
+      el("field-redflags").value = state.redFlags;
+      el("field-hero-prompt").value = state.heroPrompt || "";
+      el("toggle-diagrams").checked = state.showDiagrams;
+      el("toggle-hero-visual").checked = state.showHeroVisual;
+      el("toggle-qr").checked = state.showQr;
+      el("language-select").value = state.language;
+      renderEditorItems();
+      renderPreview();
+    }
+
+    function renderEditorItems() {
+      const list = el("items-editor-list");
+      el("item-count").textContent = state.items.length;
+      list.innerHTML = "";
+      const cardBg = state.darkEditor ? "ivy-border ivy-surface-2" : "border-slate-200 bg-slate-50/80";
+      const inputCls = state.darkEditor ? "ivy-border bg-[#101c23] text-slate-100" : "border-slate-300 bg-white text-slate-900";
+      const labelCls = state.darkEditor ? "text-[#8ec2cf]" : "text-slate-500";
+
+      state.items.forEach((item, idx) => {
+        const isBusy = Boolean(state.busyItems[item.id]);
+        const card = document.createElement("div");
+        card.className = `p-3 rounded-xl border ${cardBg} space-y-2`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-semibold ${labelCls}">Item ${idx + 1}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" data-id="${item.id}" class="btn-gen-item-visual text-[11px] font-semibold px-2 py-0.5 rounded-md ivy-gradient-bg text-white flex items-center gap-1" ${isBusy ? "disabled" : ""}>
+                ${isBusy ? `<span class="spinner"></span> Generating...` : `✨ ${item.imageUrl ? "Regen Visual" : "Generate Visual"}`}
+              </button>
+              <select data-id="${item.id}" class="item-icon-select text-[11px] rounded border ${inputCls} px-1.5 py-0.5">
+                <option value="shoulder" ${item.icon === "shoulder" ? "selected" : ""}>Shoulder</option>
+                <option value="knee" ${item.icon === "knee" ? "selected" : ""}>Knee</option>
+                <option value="spine" ${item.icon === "spine" ? "selected" : ""}>Spine</option>
+                <option value="nutrition" ${item.icon === "nutrition" ? "selected" : ""}>Nutrition</option>
+              </select>
+              <button type="button" data-id="${item.id}" class="btn-remove-item text-[11px] text-rose-400 hover:underline">Remove</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" data-id="${item.id}" data-field="name" value="${escapeHtml(item.name)}" class="item-input rounded-lg border ${inputCls} px-2.5 py-1.5 text-xs font-medium" placeholder="Exercise or step name" />
+            <input type="text" data-id="${item.id}" data-field="dosage" value="${escapeHtml(item.dosage)}" class="item-input rounded-lg border ${inputCls} px-2.5 py-1.5 text-xs" placeholder="Sets / Reps / Frequency" />
+          </div>
+          <input type="text" data-id="${item.id}" data-field="cue" value="${escapeHtml(item.cue)}" class="item-input w-full rounded-lg border ${inputCls} px-2.5 py-1.5 text-xs" placeholder="Patient-friendly cue..." />
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updatePageBudget() {
+      const words = [state.title, state.subtitle, state.summary, state.redFlags]
+        .concat(state.items.flatMap(i => [i.name, i.dosage, i.cue]))
+        .join(" ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length;
+      const pct = Math.min(125, Math.round((words / 235) * 100));
+      const barWidth = Math.min(100, pct);
+
+      const pill = el("budget-pill");
+      const dot = el("budget-dot");
+      const txt = el("budget-text");
+      const fill = el("fit-bar-fill");
+      const barLabel = el("fit-bar-label");
+
+      fill.style.width = `${barWidth}%`;
+
+      if (pct <= 88) {
+        pill.style.background = "rgba(82, 150, 103, 0.16)";
+        pill.style.color = "#9be0b0";
+        pill.style.borderColor = "rgba(82, 150, 103, 0.4)";
+        dot.style.backgroundColor = "#66a391";
+        txt.textContent = `${pct}% of 1-page fit`;
+        fill.className = "h-full rounded-full transition-all duration-300 ivy-gradient-bar";
+        barLabel.className = "font-semibold text-[#84cfa1]";
+        barLabel.textContent = `${pct}% — Fits cleanly on 1 page`;
+      } else if (pct <= 105) {
+        pill.style.background = "rgba(217, 119, 6, 0.18)";
+        pill.style.color = "#fcd34d";
+        pill.style.borderColor = "rgba(217, 119, 6, 0.45)";
+        dot.style.backgroundColor = "#fbbf24";
+        txt.textContent = `${pct}% — Tight 1-page fit`;
+        fill.className = "h-full bg-amber-400 rounded-full transition-all duration-300";
+        barLabel.className = "font-semibold text-amber-300";
+        barLabel.textContent = `${pct}% — Tight 1-page fit`;
+      } else {
+        pill.style.background = "rgba(225, 29, 72, 0.18)";
+        pill.style.color = "#fda4af";
+        pill.style.borderColor = "rgba(225, 29, 72, 0.45)";
+        dot.style.backgroundColor = "#fb7185";
+        txt.textContent = `${pct}% — Overflow risk`;
+        fill.className = "h-full bg-rose-500 rounded-full transition-all duration-300";
+        barLabel.className = "font-semibold text-rose-300";
+        barLabel.textContent = `${pct}% — May spill to page 2`;
+      }
+    }
+
+
+    const STICK_SVGS = {
+      shoulder: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#529667" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><path d="M24 14v16M24 30l-5 11M24 30l5 11"/><path d="M24 18l-7 5h-4M24 18l7 5h6"/><line x1="9" y1="23" x2="39" y2="23" stroke="#6ba6b4" stroke-width="3"/><path d="M38 19l4 4-4 4" stroke="#6ba6b4" stroke-width="2"/></svg>`,
+      wall: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#529667" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="38" y1="6" x2="38" y2="42" stroke="#94a3b8" stroke-width="3"/><circle cx="21" cy="11" r="4"/><path d="M21 15v15M21 30l-5 11M21 30l5 11"/><path d="M21 18h14v-8"/><path d="M12 18l4 0" stroke="#6ba6b4" stroke-width="2"/></svg>`,
+      squeeze: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#529667" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><path d="M24 14v17M15 20l9-2 9 2M24 31l-4 10M24 31l4 10"/><path d="M13 24l6-1M35 24l-6-1" stroke="#6ba6b4" stroke-width="2.4"/></svg>`,
+      spine: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#529667" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="18" r="4"/><path d="M16 21l14 7 10 0"/><path d="M16 21v12M30 28v11"/><path d="M22 14c3-3 7-3 10 0" stroke="#6ba6b4" stroke-width="2.2"/></svg>`,
+      knee: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#529667" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="11" r="4"/><path d="M18 15v12l12 2v11"/><path d="M18 27l-5 13"/><path d="M34 31l4 4-4 4" stroke="#6ba6b4" stroke-width="2.2"/></svg>`,
+      pelvic: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#529667" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="10" r="4"/><path d="M24 14v13M16 20l8-2 8 2"/><path d="M24 27l-6 12M24 27l6 12"/><path d="M17 31c4 3 10 3 14 0" stroke="#6ba6b4" stroke-width="2.5"/></svg>`,
+      nutrition: `<svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#529667" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M19 16v16M24 16v16M29 16v7a3 3 0 0 1-3 3h-1" stroke="#6ba6b4" stroke-width="2.2"/></svg>`
+    };
+
+    function renderPreview() {
+      const isEs = state.language === "es";
+      const labels = isEs
+        ? { summary: "Qué Está Pasando", planSummary: "Resumen de Su Plan", plan: "Su Plan de Ejercicios en Casa", ptPanel: "Qué Hará la Terapia Física Por Usted", evidence: "Por Qué Funciona la Terapia Física: Evidencia Clínica", redflags: "Cuándo Llamar:" }
+        : { summary: "What's Happening", planSummary: "Your Rehab Plan Summary", plan: "Your Home Exercise Plan", ptPanel: "Here Is What Physical Therapy Will Do For You", evidence: "Why Physical Therapy Works: Clinical Evidence", redflags: "When to Call:" };
+
+      el("label-summary").textContent = labels.summary;
+      el("label-plan-summary").textContent = labels.planSummary;
+      el("label-plan").textContent = labels.plan;
+      el("label-pt-panel").textContent = labels.ptPanel;
+      el("label-evidence").textContent = labels.evidence;
+      el("label-redflags").textContent = labels.redflags;
+
+      const ribbon = el("preview-top-ribbon");
+      const summaryBox = el("preview-summary-box");
+      if (state.accent === "ivy-gradient") {
+        ribbon.style.background = "linear-gradient(90deg, #6ba6b4 0%, #66a391 50%, #529667 100%)";
+        el("preview-header-bar").style.borderBottomColor = "#66a391";
+        el("preview-clinic").style.color = "#529667";
+        summaryBox.style.borderLeftColor = "#6ba6b4";
+      } else {
+        ribbon.style.background = state.accent;
+        el("preview-header-bar").style.borderBottomColor = state.accent;
+        el("preview-clinic").style.color = state.accent;
+        summaryBox.style.borderLeftColor = state.accent;
+      }
+
+      el("preview-clinic").textContent = state.clinic || "Ivy Rehab Physical Therapy";
+      el("preview-clinician").textContent = state.clinician || "Dr. Alexander Riccardi, PT, DPT";
+      el("preview-contact").textContent = state.contact || "Bala Cynwyd, PA • (610) 816-6620";
+      el("preview-title").textContent = state.title || "Recovery Plan";
+      el("preview-subtitle").textContent = state.subtitle || "";
+      el("preview-summary").textContent = state.summary || "";
+      el("preview-redflags").textContent = state.redFlags || "";
+      el("preview-hep-note").textContent = state.hepNote || "Perform gently within mild stretch (≤3/10) • Stop if sharp pain occurs";
+
+      const stepsEl = el("preview-plan-steps");
+      stepsEl.innerHTML = "";
+      const steps = (Array.isArray(state.planSteps) && state.planSteps.length)
+        ? state.planSteps
+        : [
+            "<strong>Restore Mobility:</strong> Gentle daily stretches calm irritated tissues.",
+            "<strong>Build Control:</strong> Targeted strengthening supports joint mechanics.",
+            "<strong>Return Safely:</strong> Gradual progression prevents future flare-ups."
+          ];
+      steps.slice(0, 3).forEach(s => {
+        const li = document.createElement("li");
+        li.innerHTML = s;
+        stepsEl.appendChild(li);
+      });
+
+      const heroSlot = el("preview-hero-slot");
+      const heroLeft = el("preview-hero-left");
+      if (!state.showHeroVisual) {
+        heroSlot.style.display = "none";
+        heroLeft.style.flex = "1 1 100%";
+      } else {
+        heroSlot.style.display = "flex";
+        heroLeft.style.flex = "0 0 56%";
+        if (state.busyHero) {
+          heroSlot.innerHTML = `<div class="text-center p-3 text-xs text-slate-500 space-y-2"><div class="w-6 h-6 border-2 border-[#6ba6b4] border-t-transparent rounded-full animate-spin mx-auto"></div><div>Generating visual...</div></div>`;
+        } else if (state.heroImageUrl) {
+          heroSlot.innerHTML = `<img src="${state.heroImageUrl}" alt="Anatomical pathology illustration" />`;
+        } else {
+          heroSlot.innerHTML = `
+            <div class="text-center p-4 space-y-1.5">
+              <div class="w-9 h-9 rounded-full mx-auto flex items-center justify-center" style="background: rgba(107, 166, 180, 0.14); color: #529667;">✨</div>
+              <div class="text-[11px] font-semibold text-slate-700">Anatomical Pathology Visual</div>
+              <div class="text-[10px] text-slate-400 leading-tight">Drop images into Offline Visual Library or click Generate Hero Visual</div>
+            </div>`;
+        }
+      }
+
+      const itemsContainer = el("preview-items");
+      itemsContainer.innerHTML = "";
+      state.items.slice(0, 6).forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "hep-item";
+        const svgMarkup = item.imageUrl
+          ? `<img src="${item.imageUrl}" alt="${escapeHtml(item.name)}" class="w-full h-full object-contain" />`
+          : (STICK_SVGS[item.icon] || STICK_SVGS.shoulder);
+        li.innerHTML = `
+          <div class="hep-icon">${svgMarkup}</div>
+          <div class="hep-name"><span class="hep-bullet">&bull;</span><span class="editable-field" contenteditable="true" spellcheck="true">${escapeHtml(item.name)}</span></div>
+        `;
+        const editSpan = li.querySelector(".editable-field");
+        if (editSpan) {
+          editSpan.addEventListener("blur", () => {
+            item.name = editSpan.textContent.trim() || item.name;
+            renderEditorItems();
+          });
+        }
+        itemsContainer.appendChild(li);
+      });
+
+      const ptGrid = el("preview-pt-grid");
+      ptGrid.innerHTML = "";
+      const ptCols = state.ptInterventions || [
+        { title: "Manual Therapy", bullets: ["Targeted joint mobilizations to restore smooth motion.", "Soft-tissue release for tight surrounding muscles.", "Hands-on neuromuscular cueing for pain-free movement."] },
+        { title: "Targeted Exercises", bullets: ["Guided mobility progressions matched to your stage.", "Progressive strengthening for joint stability and load.", "Functional movement retraining to prevent flare-ups."] },
+        { title: "Modalities & Support", bullets: ["Ice or heat therapy to settle post-session soreness.", "Therapeutic taping or bracing for postural feedback.", "Dry needling or e-stim as clinically indicated."] }
+      ];
+      ptCols.slice(0, 3).forEach(col => {
+        const div = document.createElement("div");
+        div.className = "pt-col";
+        const lis = (col.bullets || []).slice(0, 3).map(b => `<li>${escapeHtml(b)}</li>`).join("");
+        div.innerHTML = `<div class="pt-col-title">${escapeHtml(col.title)}</div><ul>${lis}</ul>`;
+        ptGrid.appendChild(div);
+      });
+
+      const ev = state.evidence || {
+        statNum: "~75%",
+        statLabel: "Improve Without Surgery",
+        text: "Clinical practice guidelines recommend structured physical therapy and targeted exercise as first-line care—achieving long-term outcomes equivalent to surgery with faster functional recovery when paired with manual therapy."
+      };
+      el("preview-stat-num").textContent = ev.statNum || "~75%";
+      el("preview-stat-label").textContent = ev.statLabel || "Improve With PT";
+      el("preview-evidence-text").innerHTML = ev.text || "";
+
+      const footerBar = el("preview-footer-bar");
+      if (footerBar) {
+        footerBar.classList.toggle("clean-footer", !!state.cleanFooter);
+      }
+      if (state.cleanFooter) {
+        el("label-redflags").textContent = "PT Plan:";
+        el("preview-redflags").textContent = `${state.clinic || "Ivy Rehab Physical Therapy"} • ${state.contact || "Bala Cynwyd, PA"}`;
+      } else {
+        el("label-redflags").textContent = labels.redflags;
+        el("preview-redflags").textContent = state.redFlags || "";
+      }
+      el("preview-footer-signoff").textContent = state.email || "alexander.riccardi@ivyrehab.com";
+
+      const sheet = el("print-area");
+      sheet.classList.toggle("paper-margins-guide", state.showMargins);
+      sheet.style.transform = `scale(${state.zoom / 100})`;
+      updatePageBudget();
+    }
+
+    function applyEditorTheme() {
+      const dark = state.darkEditor;
+      el("btn-theme-toggle").textContent = dark ? "Light Editor" : "Dark Editor";
+      const panel = el("panel-editor");
+      if (dark) {
+        panel.className = "lg:col-span-5 xl:col-span-5 ivy-surface-1 border-r ivy-border overflow-y-auto p-4 sm:p-6 space-y-6 text-slate-100";
+        document.querySelectorAll(".editor-input").forEach(i => {
+          i.classList.remove("bg-white", "text-slate-900", "border-slate-300");
+          i.classList.add("bg-[#101c23]", "text-slate-100", "ivy-border");
+        });
+      } else {
+        panel.className = "lg:col-span-5 xl:col-span-5 bg-white border-r border-slate-200 overflow-y-auto p-4 sm:p-6 space-y-6 text-slate-900";
+        document.querySelectorAll(".editor-input").forEach(i => {
+          i.classList.remove("bg-[#101c23]", "text-slate-100", "ivy-border", "ivy-surface-2");
+          i.classList.add("bg-white", "text-slate-900", "border-slate-300");
+        });
+      }
+      renderEditorItems();
+    }
+
+    // --- Settings Modal Handlers ---
+    function openSettingsModal() {
+      el("input-api-key").value = apiSettings.apiKey;
+      el("select-text-model").value = apiSettings.textModel;
+      el("select-image-model").value = apiSettings.imageModel;
+      el("settings-modal").classList.remove("hidden");
+      el("settings-modal").classList.add("flex");
+    }
+    function closeSettingsModal() {
+      el("settings-modal").classList.add("hidden");
+      el("settings-modal").classList.remove("flex");
+    }
+
+    el("btn-open-settings").addEventListener("click", openSettingsModal);
+    el("btn-close-settings").addEventListener("click", closeSettingsModal);
+    el("btn-cancel-settings").addEventListener("click", closeSettingsModal);
+    el("btn-save-settings").addEventListener("click", () => {
+      apiSettings.apiKey = el("input-api-key").value.trim();
+      apiSettings.textModel = el("select-text-model").value;
+      apiSettings.imageModel = el("select-image-model").value;
+      try { localStorage.setItem("pt_handout_api_settings", JSON.stringify(apiSettings)); } catch (e) {}
+      updateApiStatusBadge();
+      closeSettingsModal();
+      showToast(apiSettings.apiKey ? "Gemini API settings saved" : "API key cleared (demo mode)");
+    });
+    el("btn-clear-api-key").addEventListener("click", () => {
+      apiSettings.apiKey = "";
+      el("input-api-key").value = "";
+      try { localStorage.setItem("pt_handout_api_settings", JSON.stringify(apiSettings)); } catch (e) {}
+      updateApiStatusBadge();
+      showToast("API key cleared");
+    });
+
+    // --- Visual Generation Listeners ---
+    el("btn-gen-hero-visual").addEventListener("click", generateHeroVisual);
+    el("btn-gen-all-visuals").addEventListener("click", async () => {
+      if (!requireApiKeyOrOpenModal()) return;
+      await generateHeroVisual();
+      for (const item of state.items) {
+        await generateItemVisual(item.id);
+      }
+    });
+    el("hero-file-upload").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.heroImageUrl = reader.result;
+        state.showHeroVisual = true;
+        el("toggle-hero-visual").checked = true;
+        renderPreview();
+        showToast("Uploaded image added to handout");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // --- Persistent Offline Visual Library (IndexedDB) + Diagnosis Auto-Matcher ---
+    const LIB_DB_NAME = "PT_Handout_Visual_Library_v1";
+    const LIB_STORE = "images";
+    let visualLibrary = [];
+
+    const PT_SYNONYM_GROUPS = [
+      ["shoulder", "rotator cuff", "supraspinatus", "infraspinatus", "subscapularis", "impingement", "subacromial", "biceps", "labrum", "slap", "frozen shoulder", "adhesive capsulitis", "ac joint"],
+      ["lumbar", "low back", "lower back", "lbp", "sciatica", "radiculopathy", "herniated disc", "bulging disc", "discogenic", "spinal stenosis", "spondylolisthesis", "si joint", "sacroiliac"],
+      ["cervical", "neck", "cervicalgia", "whiplash", "cervicogenic", "thoracic outlet", "upper trap"],
+      ["thoracic", "mid back", "kyphosis", "rib", "postural"],
+      ["knee", "acl", "pcl", "mcl", "lcl", "meniscus", "meniscal", "patella", "patellar", "patellofemoral", "pfps", "chondromalacia", "tka", "total knee", "it band", "iliotibial", "jumper"],
+      ["hip", "fai", "femoroacetabular", "glute", "gluteal", "trochanteric", "bursitis", "piriformis", "tha", "total hip", "hip flexor", "psoas", "groin", "adductor"],
+      ["ankle", "foot", "plantar fasciitis", "plantar", "achilles", "sprain", "peroneal", "posterior tibialis", "shin splint", "medial tibial", "tarsal", "heel spur", "flat foot", "bunion"],
+      ["elbow", "forearm", "lateral epicondylitis", "tennis elbow", "medial epicondylitis", "golfer", "olecranon", "cubital"],
+      ["wrist", "hand", "carpal tunnel", "de quervain", "trigger finger", "tfcc", "cmc", "thumb", "scaphoid"],
+      ["vestibular", "bppv", "vertigo", "dizziness", "concussion", "balance", "gait", "fall"],
+      ["tmj", "temporomandibular", "jaw"],
+      ["stress incontinence", "stress urinary incontinence", "sui", "urinary leakage", "leaking", "cough", "sneeze", "kegel", "pelvic floor"],
+      ["urge incontinence", "overactive bladder", "oab", "urinary urgency", "urgency", "frequency", "nocturia", "bladder retraining"],
+      ["pelvic organ prolapse", "prolapse", "pop", "cystocele", "rectocele", "uterine prolapse", "pelvic heaviness", "vaginal bulge", "pessary"],
+      ["hypertonic pelvic floor", "pelvic floor hypertonicity", "high tone", "non-relaxing pelvic floor", "pelvic floor spasm", "down-training", "reverse kegel"],
+      ["pelvic pain", "dyspareunia", "vaginismus", "vulvodynia", "pudendal neuralgia", "pudendal", "coccydynia", "tailbone pain", "levator ani"],
+      ["diastasis recti", "diastasis", "dra", "abdominal separation", "linea alba", "coning", "doming"],
+      ["postpartum", "perineal tear", "episiotomy", "c-section", "cesarean", "postpartum recovery", "pelvic floor"],
+      ["dyssynergic defecation", "constipation", "fecal incontinence", "bowel dysfunction", "anismus", "obstructed defecation", "pelvic floor"]
+    ];
+
+    function openLibraryDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(LIB_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(LIB_STORE)) {
+            db.createObjectStore(LIB_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadVisualLibrary() {
+      try {
+        const db = await openLibraryDB();
+        visualLibrary = await new Promise((resolve, reject) => {
+          const tx = db.transaction(LIB_STORE, "readonly");
+          const req = tx.objectStore(LIB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        if (Array.isArray(window.__BUNDLED_PELVIC_LIBRARY__)) {
+          const existingIds = new Set(visualLibrary.map(x => x.id));
+          for (const b of window.__BUNDLED_PELVIC_LIBRARY__) {
+            if (!existingIds.has(b.id)) {
+              await saveLibraryItem(b);
+              visualLibrary.push(b);
+            }
+          }
+        }
+        renderVisualLibrary();
+      } catch (e) {
+        console.warn("IndexedDB load failed:", e);
+      }
+    }
+
+    async function saveLibraryItem(item) {
+      const db = await openLibraryDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(LIB_STORE, "readwrite");
+        tx.objectStore(LIB_STORE).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteLibraryItem(id) {
+      const db = await openLibraryDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(LIB_STORE, "readwrite");
+        tx.objectStore(LIB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function clearVisualLibrary() {
+      const db = await openLibraryDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(LIB_STORE, "readwrite");
+        tx.objectStore(LIB_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+
+    function autoCropWhitespaceDataUrl(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const c = document.createElement("canvas");
+            c.width = img.naturalWidth;
+            c.height = img.naturalHeight;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            const { data, width, height } = ctx.getImageData(0, 0, c.width, c.height);
+            let minX = width, minY = height, maxX = 0, maxY = 0;
+            for (let y = 0; y < height; y++) {
+              for (let x = 0; x < width; x++) {
+                const idx = (y * width + x) * 4;
+                const a = data[idx + 3];
+                if (a > 10 && (data[idx] < 245 || data[idx + 1] < 245 || data[idx + 2] < 245)) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
+              }
+            }
+            if (maxX <= minX || maxY <= minY) return resolve(dataUrl);
+            const pad = 12;
+            const sx = Math.max(0, minX - pad);
+            const sy = Math.max(0, minY - pad);
+            const sw = Math.min(width - sx, (maxX - minX) + pad * 2);
+            const sh = Math.min(height - sy, (maxY - minY) + pad * 2);
+            const out = document.createElement("canvas");
+            out.width = sw;
+            out.height = sh;
+            out.getContext("2d").drawImage(c, sx, sy, sw, sh, 0, 0, sw, sh);
+            resolve(out.toDataURL("image/jpeg", 0.90));
+          } catch (e) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function cleanLabelFromFilename(filename) {
+      return filename
+        .replace(/\.[^.]+$/, "")
+        .replace(/^\d+[\s._-]*/, "")
+        .replace(/[_-]+/g, " ")
+        .replace(/\b(image|img|illustration|diagram|final|audited)\b/gi, "")
+        .replace(/\s+/g, " ")
+        .trim() || filename.replace(/\.[^.]+$/, "");
+    }
+
+    function expandClinicalTokens(text) {
+      const lower = (text || "").toLowerCase();
+      const words = new Set(lower.split(/[^a-z0-9]+/).filter(w => w.length > 2));
+      for (const group of PT_SYNONYM_GROUPS) {
+        if (group.some(term => lower.includes(term))) {
+          group.forEach(term => {
+            words.add(term);
+            term.split(/\s+/).forEach(w => { if (w.length > 2) words.add(w); });
+          });
+        }
+      }
+      return { lower, words };
+    }
+
+    function findBestLibraryMatch(queryText) {
+      if (!visualLibrary.length || !queryText) return null;
+      const q = expandClinicalTokens(queryText);
+      let best = null;
+      let bestScore = 0;
+
+      for (const img of visualLibrary) {
+        const meta = `${img.label || ""} ${img.keywords || ""} ${img.filename || ""}`.trim();
+        if (!meta) continue;
+        const m = expandClinicalTokens(meta);
+        let score = 0;
+
+        // Direct phrase matches
+        const labelLower = (img.label || "").toLowerCase();
+        if (labelLower.length > 3 && q.lower.includes(labelLower)) score += 12;
+
+        // Token & synonym overlap
+        for (const token of m.words) {
+          if (q.words.has(token)) {
+            score += token.includes(" ") ? 5 : 2;
+          }
+        }
+        // Extra weight for matching specific primary anatomical/pathology terms
+        for (const group of PT_SYNONYM_GROUPS) {
+          const qHit = group.filter(t => q.lower.includes(t));
+          const mHit = group.filter(t => m.lower.includes(t));
+          if (qHit.length && mHit.length) {
+            score += 4;
+            const exactShared = qHit.filter(t => mHit.includes(t));
+            score += exactShared.length * 6;
+          }
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          best = img;
+        }
+      }
+      return bestScore >= 4 ? best : null;
+    }
+
+    function applyLibraryImage(img, reason = "Applied") {
+      if (!img) return false;
+      state.heroImageUrl = img.dataUrl;
+      state.showHeroVisual = true;
+      el("toggle-hero-visual").checked = true;
+      const pill = el("auto-match-pill");
+      const lbl = el("auto-match-label");
+      if (pill && lbl) {
+        pill.classList.remove("hidden");
+        lbl.textContent = `Matched: ${img.label || img.filename}`;
+      }
+      renderPreview();
+      showToast(`${reason}: ${img.label || img.filename}`);
+      return true;
+    }
+
+    function renderVisualLibrary() {
+      const count = visualLibrary.length;
+      el("library-count-badge").textContent = `${count} image${count === 1 ? "" : "s"}`;
+      el("library-browser").classList.toggle("hidden", count === 0);
+      if (count === 0) return;
+
+      const filter = (el("library-search").value || "").trim().toLowerCase();
+      const filtered = visualLibrary.filter(img => {
+        if (!filter) return true;
+        return `${img.label} ${img.keywords || ""} ${img.filename}`.toLowerCase().includes(filter);
+      });
+
+      const grid = el("library-grid");
+      grid.innerHTML = "";
+      filtered.forEach(img => {
+        const card = document.createElement("div");
+        card.className = "group relative rounded-lg border ivy-border bg-[#101c23] overflow-hidden cursor-pointer hover:border-[#66a391] transition";
+        card.innerHTML = `
+          <div class="aspect-square bg-white flex items-center justify-center overflow-hidden">
+            <img src="${img.dataUrl}" alt="${escapeHtml(img.label || img.filename)}" class="w-full h-full object-contain" />
+          </div>
+          <div class="p-1.5 flex items-center justify-between gap-1 bg-[#101c23]">
+            <span class="text-[10px] text-slate-200 truncate" title="${escapeHtml(img.label || img.filename)}">${escapeHtml(img.label || img.filename)}</span>
+            <button type="button" class="lib-edit text-[10px] text-[#8ec2cf] hover:text-white shrink-0" title="Rename condition label">✎</button>
+          </div>
+          <button type="button" class="lib-del hidden group-hover:flex absolute top-1 right-1 w-4 h-4 rounded-full bg-rose-600/90 text-white text-[10px] items-center justify-center" title="Remove">×</button>
+        `;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".lib-edit") || e.target.closest(".lib-del")) return;
+          applyLibraryImage(img, "Selected visual");
+        });
+        card.querySelector(".lib-edit").addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const next = prompt("Enter condition / diagnosis name for auto-matching:", img.label || "");
+          if (next !== null && next.trim()) {
+            img.label = next.trim();
+            await saveLibraryItem(img);
+            renderVisualLibrary();
+            showToast(`Labeled: ${img.label}`);
+          }
+        });
+        card.querySelector(".lib-del").addEventListener("click", async (e) => {
+          e.stopPropagation();
+          await deleteLibraryItem(img.id);
+          visualLibrary = visualLibrary.filter(x => x.id !== img.id);
+          renderVisualLibrary();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    async function handleBulkImageFiles(fileList) {
+      const files = [...(fileList || [])].filter(f => f.type.startsWith("image/") || /\.(png|jpe?g|webp|gif)$/i.test(f.name));
+      if (!files.length) {
+        showToast("No image files found in selection");
+        return;
+      }
+      showBanner(`Importing ${files.length} image(s) into offline library...`, "info");
+      let added = 0;
+      for (const file of files) {
+        const rawUrl = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(file);
+        });
+        const dataUrl = await autoCropWhitespaceDataUrl(rawUrl);
+        const item = {
+          id: `lib_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+          filename: file.name,
+          label: cleanLabelFromFilename(file.name),
+          keywords: "",
+          dataUrl,
+          addedAt: Date.now()
+        };
+        await saveLibraryItem(item);
+        visualLibrary.push(item);
+        added++;
+      }
+      renderVisualLibrary();
+      showBanner("");
+      showToast(`Imported ${added} image${added === 1 ? "" : "s"} into offline library!`);
+    }
+
+    async function autoLabelLibraryWithAI() {
+      if (!visualLibrary.length) {
+        showToast("Import images first");
+        return;
+      }
+      if (!requireApiKeyOrOpenModal()) return;
+      const targets = visualLibrary.filter(img => /^(image|img|illustration|diagram)[\s_-]*\d*$/i.test((img.label || "").trim()) || !img.keywords);
+      const list = targets.length ? targets : visualLibrary;
+      const btn = el("btn-auto-label-library");
+      btn.disabled = true;
+      let labeledCount = 0;
+
+      try {
+        for (let i = 0; i < list.length; i++) {
+          const img = list[i];
+          btn.textContent = `Labeling ${i + 1}/${list.length}...`;
+          showBanner(`Auto-labeling image ${i + 1} of ${list.length} with Gemini Vision...`, "info");
+          const match = img.dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+          if (!match) continue;
+          const mimeType = match[1];
+          const base64Data = match[2];
+          const model = apiSettings.textModel || "gemini-2.5-flash";
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": apiSettings.apiKey },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: "Identify the physical therapy anatomical condition or body region shown in this medical illustration. Return ONLY JSON: {\"label\": \"2-4 word condition name\", \"keywords\": \"5-8 comma-separated clinical diagnosis synonyms\"}." },
+                  { inlineData: { mimeType, data: base64Data } }
+                ]
+              }],
+              generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            try {
+              const parsed = JSON.parse(raw.replace(/```json\s*|\s*```/g, "").trim());
+              if (parsed.label) {
+                img.label = parsed.label;
+                img.keywords = parsed.keywords || "";
+                await saveLibraryItem(img);
+                labeledCount++;
+              }
+            } catch (e) {}
+          }
+          await new Promise(r => setTimeout(r, 250));
+        }
+        renderVisualLibrary();
+        showBanner("");
+        showToast(`Auto-labeled ${labeledCount} library images!`);
+      } catch (err) {
+        showBanner(`Auto-label paused: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Auto-Label with AI";
+      }
+    }
+
+    el("library-bulk-upload").addEventListener("change", (e) => {
+      handleBulkImageFiles(e.target.files);
+      e.target.value = "";
+    });
+    const libDrop = el("library-dropzone");
+    ["dragenter", "dragover"].forEach(evt => {
+      libDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        libDrop.classList.add("ring-2", "ring-[#66a391]");
+      });
+    });
+    ["dragleave", "drop"].forEach(evt => {
+      libDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        libDrop.classList.remove("ring-2", "ring-[#66a391]");
+      });
+    });
+    libDrop.addEventListener("drop", (e) => {
+      handleBulkImageFiles(e.dataTransfer?.files);
+    });
+    el("library-search").addEventListener("input", renderVisualLibrary);
+    el("btn-auto-label-library").addEventListener("click", autoLabelLibraryWithAI);
+    el("btn-clear-library").addEventListener("click", async () => {
+      if (!visualLibrary.length) return;
+      if (!confirm(`Remove all ${visualLibrary.length} saved images from the offline library?`)) return;
+      await clearVisualLibrary();
+      visualLibrary = [];
+      renderVisualLibrary();
+      showToast("Offline visual library cleared");
+    });
+
+    // Drag & drop a .txt/.md eval note directly onto the eval textarea
+    const evalInputEl = el("eval-input");
+    ["dragenter", "dragover"].forEach(evt => {
+      evalInputEl.addEventListener(evt, (e) => {
+        e.preventDefault();
+        evalInputEl.classList.add("ring-2", "ring-[#66a391]");
+      });
+    });
+    ["dragleave", "drop"].forEach(evt => {
+      evalInputEl.addEventListener(evt, (e) => {
+        e.preventDefault();
+        evalInputEl.classList.remove("ring-2", "ring-[#66a391]");
+      });
+    });
+    evalInputEl.addEventListener("drop", async (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) {
+        const text = await file.text();
+        evalInputEl.value = text;
+        showToast(`Loaded note: ${file.name}`);
+      }
+    });
+
+    loadVisualLibrary();
+
+
+
+    // --- 3-Step Accordion, Clinician Library, Footer Toggle, Fit-to-Screen, Inline Edit ---
+    function openAccordionStep(stepId) {
+      ["step1", "step2", "step3"].forEach(id => {
+        const body = el(`acc-body-${id}`);
+        const btn = document.querySelector(`.acc-toggle[data-acc="${id}"]`);
+        const chev = btn?.querySelector(".acc-chevron");
+        if (!body) return;
+        const isTarget = id === stepId;
+        body.classList.toggle("hidden", !isTarget);
+        if (chev) chev.classList.toggle("rotate-180", isTarget);
+      });
+    }
+
+    document.querySelectorAll(".acc-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.acc;
+        const body = el(`acc-body-${id}`);
+        const isHidden = body.classList.contains("hidden");
+        body.classList.toggle("hidden", !isHidden);
+        const chev = btn.querySelector(".acc-chevron");
+        if (chev) chev.classList.toggle("rotate-180", isHidden);
+      });
+    });
+
+    if (el("btn-open-branding")) {
+      el("btn-open-branding").addEventListener("click", openSettingsModal);
+    }
+    if (el("btn-swap-visual")) {
+      el("btn-swap-visual").addEventListener("click", () => {
+        openAccordionStep("step2");
+        el("acc-body-step2").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+
+    // Clinician Author Library
+    const CLINICIAN_STORE_KEY = "pt_handout_clinicians_v1";
+    let clinicianLibrary = [
+      { id: "c_default", name: "Dr. Alexander Riccardi, PT, DPT", email: "alexander.riccardi@ivyrehab.com", contact: "Bala Cynwyd, PA • (610) 816-6620" }
+    ];
+    try {
+      const savedClin = localStorage.getItem(CLINICIAN_STORE_KEY);
+      if (savedClin) {
+        const parsed = JSON.parse(savedClin);
+        if (Array.isArray(parsed) && parsed.length) clinicianLibrary = parsed;
+      }
+    } catch (e) {}
+
+    function saveClinicianLibrary() {
+      try { localStorage.setItem(CLINICIAN_STORE_KEY, JSON.stringify(clinicianLibrary)); } catch (e) {}
+    }
+
+    function renderClinicianSelects() {
+      const sel = el("select-clinician-author");
+      const list = el("clinician-library-list");
+      if (sel) {
+        sel.innerHTML = "";
+        clinicianLibrary.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.name;
+          if (c.name === state.clinician) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+      if (list) {
+        list.innerHTML = "";
+        clinicianLibrary.forEach(c => {
+          const row = document.createElement("div");
+          row.className = "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#172730] border ivy-border text-xs";
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-medium text-slate-100 truncate">${escapeHtml(c.name)}</div>
+              <div class="text-[10px] text-slate-400 truncate">${escapeHtml(c.email)}</div>
+            </div>
+            <button type="button" class="del-clin text-rose-400 hover:text-rose-300 text-xs px-1.5" title="Remove">×</button>
+          `;
+          row.querySelector(".del-clin").addEventListener("click", () => {
+            if (clinicianLibrary.length <= 1) {
+              showToast("Keep at least one clinician author");
+              return;
+            }
+            clinicianLibrary = clinicianLibrary.filter(x => x.id !== c.id);
+            saveClinicianLibrary();
+            renderClinicianSelects();
+          });
+          list.appendChild(row);
+        });
+      }
+    }
+
+    if (el("select-clinician-author")) {
+      el("select-clinician-author").addEventListener("change", (e) => {
+        const found = clinicianLibrary.find(c => c.id === e.target.value);
+        if (found) {
+          state.clinician = found.name;
+          state.email = found.email;
+          if (found.contact) state.contact = found.contact;
+          syncInputsFromState();
+          showToast(`Author: ${found.name}`);
+        }
+      });
+    }
+
+    if (el("btn-add-clinician")) {
+      el("btn-add-clinician").addEventListener("click", () => {
+        const name = el("new-clinician-name").value.trim();
+        const email = el("new-clinician-email").value.trim();
+        if (!name) {
+          showToast("Enter clinician name & credentials");
+          return;
+        }
+        const entry = {
+          id: "c_" + Date.now(),
+          name,
+          email: email || state.email,
+          contact: state.contact
+        };
+        clinicianLibrary.push(entry);
+        saveClinicianLibrary();
+        state.clinician = entry.name;
+        state.email = entry.email;
+        el("new-clinician-name").value = "";
+        el("new-clinician-email").value = "";
+        renderClinicianSelects();
+        syncInputsFromState();
+        showToast(`Added author: ${entry.name}`);
+      });
+    }
+    renderClinicianSelects();
+
+    // Footer Variant Toggle (Standard Amber Alert vs Clean Slate Contact)
+    state.cleanFooter = false;
+    if (el("btn-toggle-footer")) {
+      el("btn-toggle-footer").addEventListener("click", () => {
+        state.cleanFooter = !state.cleanFooter;
+        el("btn-toggle-footer").textContent = state.cleanFooter ? "Footer: Clean Slate" : "Footer: Amber Alert";
+        el("btn-toggle-footer").classList.toggle("text-amber-300", !state.cleanFooter);
+        el("btn-toggle-footer").classList.toggle("text-[#8ec2cf]", state.cleanFooter);
+        renderPreview();
+      });
+    }
+
+    // Fit to Screen Button
+    if (el("btn-fit-screen")) {
+      el("btn-fit-screen").addEventListener("click", () => {
+        const panel = el("panel-preview");
+        if (!panel) return;
+        const availW = panel.clientWidth - 48;
+        const pct = Math.max(65, Math.min(110, Math.round((availW / 720) * 100)));
+        state.zoom = pct;
+        el("zoom-slider").value = pct;
+        el("zoom-label").textContent = `${pct}%`;
+        renderPreview();
+      });
+    }
+
+    // Inline Sheet Editing (Title, Subtitle, What's Happening)
+    [
+      ["preview-title", "title", "field-title"],
+      ["preview-subtitle", "subtitle", "field-subtitle"],
+      ["preview-summary", "summary", "field-summary"]
+    ].forEach(([domId, key, inputId]) => {
+      const node = el(domId);
+      if (!node) return;
+      node.addEventListener("blur", () => {
+        const val = node.textContent.trim();
+        state[key] = val;
+        if (el(inputId)) el(inputId).value = val;
+        updatePageBudget();
+      });
+    });
+
+    // --- Theme, Zoom, Margins ---
+    el("btn-theme-toggle").addEventListener("click", () => {
+      state.darkEditor = !state.darkEditor;
+      applyEditorTheme();
+    });
+    el("zoom-slider").addEventListener("input", (e) => {
+      state.zoom = Number(e.target.value);
+      el("zoom-label").textContent = `${state.zoom}%`;
+      renderPreview();
+    });
+    el("toggle-margins").addEventListener("change", (e) => {
+      state.showMargins = e.target.checked;
+      renderPreview();
+    });
+
+    // --- Mode Tabs ---
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach(b => {
+          b.className = "mode-tab py-2 px-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white transition";
+        });
+        btn.className = "mode-tab py-2 px-2 text-xs font-semibold rounded-lg ivy-gradient-bg text-white shadow-sm transition";
+        const mode = btn.dataset.mode;
+        ["templates", "eval", "prompt"].forEach(m => {
+          el(`mode-panel-${m}`).classList.toggle("hidden", m !== mode);
+        });
+      });
+    });
+
+    // --- Templates ---
+    document.querySelectorAll(".tpl-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tpl-btn").forEach(b => {
+          b.style.borderColor = "";
+          b.style.background = "";
+          b.className = "tpl-btn text-left p-2.5 rounded-xl border ivy-border ivy-surface-2 hover:brightness-110 transition";
+        });
+        btn.className = "tpl-btn text-left p-2.5 rounded-xl border transition";
+        btn.style.borderColor = "#66a391";
+        btn.style.background = "rgba(102, 163, 145, 0.14)";
+        const tpl = TEMPLATES[btn.dataset.template];
+        state = { ...state, ...JSON.parse(JSON.stringify(tpl)) };
+        syncInputsFromState();
+        showToast("Template loaded");
+      });
+    });
+
+    // --- Eval Note Parsing (Live Gemini if API Key set, else local demo) ---
+    el("btn-load-sample-eval").addEventListener("click", () => {
+      el("eval-input").value = SAMPLE_EVAL_NOTE;
+    });
+
+    el("btn-parse-eval").addEventListener("click", async () => {
+      const txt = el("eval-input").value.trim();
+      if (!txt) {
+        showToast("Paste a de-identified note first");
+        return;
+      }
+      const btn = el("btn-parse-eval");
+      if (apiSettings.apiKey) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> Extracting...`;
+        showBanner("Parsing clinical note with Gemini...", "info");
+        try {
+          const libCatalog = visualLibrary.length
+            ? `\nAVAILABLE OFFLINE ILLUSTRATIONS (pick the best matching "id" for "matchedLibraryImageId", or "" if none fit):\n` +
+              visualLibrary.map(img => `- id: "${img.id}" | condition: "${img.label}" ${img.keywords ? "(" + img.keywords + ")" : ""}`).join("\n")
+            : "";
+          const prompt = `You are a Physical Therapy Patient Education Designer. Convert this de-identified PT evaluation note into a strict 1-page, 6th-8th grade plain-language US Letter recovery plan JSON. Never include PHI.
+Return ONLY valid JSON with these exact keys:
+{
+  "title": "{Condition}: Recovery Plan",
+  "subtitle": "1-line action subtitle",
+  "summary": "2-3 plain-language sentences explaining What's Happening",
+  "planSteps": [
+    "<strong>Phase 1:</strong> 1-line summary",
+    "<strong>Phase 2:</strong> 1-line summary",
+    "<strong>Phase 3:</strong> 1-line summary"
+  ],
+  "hepNote": "1-line pacing/pain guardrail (e.g., Perform gently within mild stretch (<=3/10) • Stop if sharp pain occurs)",
+  "items": [
+    { "name": "Bold exercise name", "dosage": "sets/reps", "cue": "1-line cue", "icon": "shoulder|wall|squeeze|spine|knee|pelvic|nutrition" }
+  ],
+  "ptInterventions": [
+    { "title": "Manual Therapy", "bullets": ["bullet 1", "bullet 2", "bullet 3"] },
+    { "title": "Targeted Exercises", "bullets": ["bullet 1", "bullet 2", "bullet 3"] },
+    { "title": "Modalities & Support", "bullets": ["bullet 1", "bullet 2", "bullet 3"] }
+  ],
+  "evidence": {
+    "statNum": "~75%",
+    "statLabel": "2-3 word label",
+    "text": "2 concise sentences citing peer-reviewed PT guidelines/outcomes."
+  },
+  "redFlags": "1-sentence When to Call alert",
+  "heroPrompt": "Ultra-detailed, photorealistic medical textbook anatomical illustration of {CONDITION_NAME} on a pure seamless #FFFFFF white background, tightly cropped on {ANATOMICAL_VIEW}. Show consistent pathology in BOTH the main anatomical view AND a magnified circular loupe inset with warm coral-red inflammation glow. Harmonize healthy muscles/tendons in steel-blue (#6ba6b4) and sage-emerald (#529667). Include ONLY four clean dark-slate sans-serif labels with thin leader lines: {LABEL_1}, {LABEL_2}, {LABEL_3}, {LABEL_4}. No extra labels, no borders, no watermarks.",
+  "matchedLibraryImageId": "id from AVAILABLE OFFLINE ILLUSTRATIONS or empty string"
+}
+Include 4 to 6 items in "items".${libCatalog}
+
+CLINICAL NOTE:
+${txt}`;
+          const parsed = await callGeminiTextJson(prompt);
+          state.title = parsed.title || state.title;
+          state.subtitle = parsed.subtitle || "";
+          state.summary = parsed.summary || "";
+          state.heroPrompt = parsed.heroPrompt || `${state.title} anatomical diagram`;
+          state.heroImageUrl = "";
+          state.redFlags = parsed.redFlags || "";
+          if (Array.isArray(parsed.planSteps) && parsed.planSteps.length) state.planSteps = parsed.planSteps;
+          if (parsed.hepNote) state.hepNote = parsed.hepNote;
+          if (Array.isArray(parsed.ptInterventions) && parsed.ptInterventions.length) state.ptInterventions = parsed.ptInterventions;
+          if (parsed.evidence) state.evidence = parsed.evidence;
+          if (Array.isArray(parsed.items) && parsed.items.length) {
+            state.items = parsed.items.map(it => ({
+              id: state.nextId++,
+              name: it.name || "Exercise",
+              dosage: it.dosage || "",
+              cue: it.cue || "",
+              icon: ["shoulder", "knee", "spine", "nutrition"].includes(it.icon) ? it.icon : "spine",
+              imageUrl: ""
+            }));
+          }
+          syncInputsFromState();
+          showBanner("");
+          const aiMatched = parsed.matchedLibraryImageId
+            ? visualLibrary.find(img => img.id === parsed.matchedLibraryImageId)
+            : null;
+          const localMatched = aiMatched || findBestLibraryMatch(`${parsed.title} ${parsed.summary} ${txt}`);
+          if (localMatched) {
+            applyLibraryImage(localMatched, "Auto-matched visual");
+          } else {
+            showToast("Handout extracted with Gemini!");
+            if (el("toggle-auto-visual").checked) {
+              await generateHeroVisual();
+            }
+          }
+        } catch (err) {
+          const local = parseEvalLocally(txt);
+          state.title = local.title;
+          state.subtitle = local.subtitle;
+          state.summary = local.summary;
+          state.heroPrompt = local.heroPrompt;
+          state.heroImageUrl = "";
+          state.redFlags = local.redFlags;
+          state.items = local.items.map(it => ({ id: state.nextId++, ...it, imageUrl: "" }));
+          syncInputsFromState();
+          showBanner(err.message, "info");
+          const matched = findBestLibraryMatch(`${local.title} ${local.summary} ${txt}`);
+          if (matched) applyLibraryImage(matched, "Auto-matched visual");
+          else showToast("Handout built via Smart Local Parser");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Extract into Handout";
+        }
+      } else {
+        const local = parseEvalLocally(txt);
+        state.title = local.title;
+        state.subtitle = local.subtitle;
+        state.summary = local.summary;
+        state.heroPrompt = local.heroPrompt;
+        state.heroImageUrl = "";
+        state.redFlags = local.redFlags;
+        state.items = local.items.map(it => ({ id: state.nextId++, ...it, imageUrl: "" }));
+        syncInputsFromState();
+        const matched = findBestLibraryMatch(`${local.title} ${local.summary} ${txt}`);
+        if (matched) applyLibraryImage(matched, "Auto-matched visual");
+        else showToast("Handout extracted locally (add API key for AI)");
+      }
+    });
+
+    // --- Topic Prompt Generator ---
+    el("btn-generate-topic").addEventListener("click", async () => {
+      const topic = el("topic-input").value.trim() || "Plantar Fasciitis";
+      const level = el("reading-level").value;
+      const lang = el("language-select").value === "es" ? "Spanish" : "English";
+      const btn = el("btn-generate-topic");
+
+      if (apiSettings.apiKey) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span>`;
+        showBanner(`Drafting ${topic} handout in ${lang}...`, "info");
+        try {
+          const prompt = `Create a 1-page physical therapy patient handout in ${lang} for the topic: "${topic}". Reading level: ${level === "plain" ? "5th-6th grade plain language with external cues" : level}. Omit HIPAA disclaimers and appointment reminders.
+Return ONLY valid JSON:
+{
+  "title": "clear title",
+  "subtitle": "1-sentence goal",
+  "summary": "2-3 concise sentences",
+  "heroPrompt": "short prompt for a clean white-background anatomical illustration with no text",
+  "redFlags": "1-2 sentences on when to call",
+  "items": [
+    { "name": "Exercise/step name", "dosage": "sets/reps/frequency", "cue": "1-sentence cue", "icon": "shoulder|knee|spine|nutrition" }
+  ]
+}
+Limit to 3 items for clean 1-page fit.`;
+          const parsed = await callGeminiTextJson(prompt);
+          state.title = parsed.title || `${topic}: Patient Guide`;
+          state.subtitle = parsed.subtitle || "";
+          state.summary = parsed.summary || "";
+          state.heroPrompt = parsed.heroPrompt || `${topic} anatomical illustration`;
+          state.heroImageUrl = "";
+          state.redFlags = parsed.redFlags || state.redFlags;
+          if (Array.isArray(parsed.items) && parsed.items.length) {
+            state.items = parsed.items.map(it => ({
+              id: state.nextId++,
+              name: it.name || "Exercise",
+              dosage: it.dosage || "",
+              cue: it.cue || "",
+              icon: ["shoulder", "knee", "spine", "nutrition"].includes(it.icon) ? it.icon : "knee",
+              imageUrl: ""
+            }));
+          }
+          syncInputsFromState();
+          showBanner("");
+          showToast("Drafted with Gemini!");
+          await generateHeroVisual();
+        } catch (err) {
+          showBanner(`Draft failed: ${err.message}`, "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Draft";
+        }
+      } else {
+        state.title = `${topic}: Patient Guide`;
+        state.subtitle = level === "plain"
+          ? "Simple daily steps to ease pain and get back to moving comfortably"
+          : "Evidence-informed home care and progressive loading";
+        state.summary = `This guide outlines your daily plan for ${topic.toLowerCase()}. Consistency with gentle morning mobility and gradual loading makes the biggest difference over 4–6 weeks.`;
+        state.heroPrompt = `Clean minimalist medical illustration for ${topic} on pure white background, no text labels`;
+        state.heroImageUrl = "";
+        state.items = [
+          { id: state.nextId++, name: "Morning Warm-Up Stretch", dosage: "3 × 30 sec • Before first steps", cue: "Gently stretch before putting full weight on the painful area first thing in the morning.", icon: "knee", imageUrl: "" },
+          { id: state.nextId++, name: "Controlled Strengthening", dosage: "3 sets × 12 reps • 3x/week", cue: "Move slowly (3 seconds up, 3 seconds down) within mild, tolerable discomfort.", icon: "knee", imageUrl: "" }
+        ];
+        syncInputsFromState();
+        showToast("Demo draft created (add API key for live AI)");
+      }
+    });
+
+    // --- Live Form Bindings ---
+    const fieldMap = {
+      "field-clinic": "clinic",
+      "field-clinician": "clinician",
+      "field-contact": "contact",
+      "field-email": "email",
+      "field-title": "title",
+      "field-subtitle": "subtitle",
+      "field-summary": "summary",
+      "field-redflags": "redFlags",
+      "field-hero-prompt": "heroPrompt"
+    };
+    Object.entries(fieldMap).forEach(([id, key]) => {
+      el(id).addEventListener("input", (e) => {
+        state[key] = e.target.value;
+        renderPreview();
+      });
+    });
+
+    el("toggle-diagrams").addEventListener("change", (e) => {
+      state.showDiagrams = e.target.checked;
+      renderPreview();
+    });
+    el("toggle-hero-visual").addEventListener("change", (e) => {
+      state.showHeroVisual = e.target.checked;
+      renderPreview();
+    });
+    el("toggle-qr").addEventListener("change", (e) => {
+      state.showQr = e.target.checked;
+      renderPreview();
+    });
+    el("language-select").addEventListener("change", (e) => {
+      state.language = e.target.value;
+      renderPreview();
+    });
+
+    document.querySelectorAll(".color-swatch").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.accent = btn.dataset.color;
+        document.querySelectorAll(".color-swatch").forEach(s => s.classList.remove("ring-2", "ring-offset-2", "ring-offset-[#172730]", "ring-[#6ba6b4]"));
+        btn.classList.add("ring-2", "ring-offset-2", "ring-offset-[#172730]", "ring-[#6ba6b4]");
+        renderPreview();
+      });
+    });
+
+    el("items-editor-list").addEventListener("input", (e) => {
+      if (e.target.classList.contains("item-input")) {
+        const id = Number(e.target.dataset.id);
+        const field = e.target.dataset.field;
+        const item = state.items.find(i => i.id === id);
+        if (item) {
+          item[field] = e.target.value;
+          renderPreview();
+        }
+      }
+    });
+    el("items-editor-list").addEventListener("change", (e) => {
+      if (e.target.classList.contains("item-icon-select")) {
+        const id = Number(e.target.dataset.id);
+        const item = state.items.find(i => i.id === id);
+        if (item) {
+          item.icon = e.target.value;
+          renderPreview();
+        }
+      }
+    });
+    el("items-editor-list").addEventListener("click", (e) => {
+      const genBtn = e.target.closest(".btn-gen-item-visual");
+      if (genBtn) {
+        generateItemVisual(Number(genBtn.dataset.id));
+        return;
+      }
+      if (e.target.classList.contains("btn-remove-item")) {
+        const id = Number(e.target.dataset.id);
+        state.items = state.items.filter(i => i.id !== id);
+        renderEditorItems();
+        renderPreview();
+      }
+    });
+
+    el("btn-add-item").addEventListener("click", () => {
+      state.items.push({
+        id: state.nextId++,
+        name: "New Exercise / Step",
+        dosage: "2 sets × 10 reps",
+        cue: "Add clear, patient-friendly instructions here.",
+        icon: "shoulder",
+        imageUrl: ""
+      });
+      renderEditorItems();
+      renderPreview();
+    });
+
+    el("view-print-btn").addEventListener("click", () => {
+      state.viewMode = "print";
+      el("view-print-btn").className = "px-3 py-1 text-xs font-semibold rounded-md ivy-gradient-bg text-white transition";
+      el("view-mobile-btn").className = "px-3 py-1 text-xs font-medium rounded-md text-slate-300 hover:text-white transition";
+      renderPreview();
+    });
+    el("view-mobile-btn").addEventListener("click", () => {
+      state.viewMode = "mobile";
+      el("view-mobile-btn").className = "px-3 py-1 text-xs font-semibold rounded-md ivy-gradient-bg text-white transition";
+      el("view-print-btn").className = "px-3 py-1 text-xs font-medium rounded-md text-slate-300 hover:text-white transition";
+      renderPreview();
+    });
+
+    el("mobile-tab-editor").addEventListener("click", () => {
+      el("panel-editor").classList.remove("hidden");
+      el("panel-preview").classList.add("hidden");
+      el("mobile-tab-editor").className = "flex-1 py-2 text-sm font-medium rounded-lg ivy-gradient-bg text-white";
+      el("mobile-tab-preview").className = "flex-1 py-2 text-sm font-medium rounded-lg ivy-surface-2 text-slate-300 border ivy-border";
+    });
+    el("mobile-tab-preview").addEventListener("click", () => {
+      el("panel-editor").classList.add("hidden");
+      el("panel-preview").classList.remove("hidden");
+      el("panel-preview").classList.add("flex");
+      el("mobile-tab-preview").className = "flex-1 py-2 text-sm font-medium rounded-lg ivy-gradient-bg text-white";
+      el("mobile-tab-editor").className = "flex-1 py-2 text-sm font-medium rounded-lg ivy-surface-2 text-slate-300 border ivy-border";
+    });
+
+    el("btn-print").addEventListener("click", () => window.print());
+    el("btn-copy-json").addEventListener("click", () => {
+      const payload = JSON.stringify(state, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(() => showToast("Handout JSON copied")).catch(() => fallbackCopy(payload));
+      } else {
+        fallbackCopy(payload);
+      }
+    });
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Handout JSON copied"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    updateApiStatusBadge();
+    syncInputsFromState();
+  </script>
+</body>
+</html>
